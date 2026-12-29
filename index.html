@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Web para que Rebeca practique la lectura con sílabas, palabras, juegos y frases.">
+<meta name="description" content="Web para que Rebeca gane soltura leyendo: cuentos con preguntas, frases, trabalenguas, palabras y juegos.">
 <title>Leo con Rebeca</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,7 +279,7 @@ body{padding-block:8px}
   .stickers{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
   .stk{min-height:50px}
   .stk .e{font-size:1.4rem}
-  #view.v-syl,#view.v-word,#view.v-guess,#view.v-sent,#view.v-soup,#view.v-build,#view.v-pairs{
+  #view.v-syl,#view.v-word,#view.v-guess,#view.v-sent,#view.v-soup,#view.v-build,#view.v-pairs,#view.v-write,#view.v-quiz,#view.v-order{
     display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,24vw,260px);grid-template-rows:auto auto 1fr auto;gap:8px 14px;align-content:stretch}
   #view>.lvbox,#view>.fam{grid-column:2;grid-row:1}
   #view>.dots{grid-column:2;grid-row:2}
@@ -303,7 +303,7 @@ body{padding-block:8px}
   .card:has(>.opts.pics)>.pauta{grid-column:1;grid-row:2}
   .card:has(>.opts.pics)>.opts{grid-column:2;grid-row:1/3}
   .card:has(>.opts.pics)>.msg,.card:has(>.opts.pics)>.row{grid-column:1/-1}
-  .mem{grid-template-columns:repeat(var(--lcols),minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:112px;max-width:none}
+  .mem{grid-template-columns:repeat(var(--lcols),minmax(0,1fr));grid-template-rows:repeat(var(--lrows),minmax(0,1fr));min-height:112px;max-width:none}
 }
 @media (min-aspect-ratio:13/10) and (max-height:480px){
   body{padding-block:6px}
@@ -323,7 +323,7 @@ body{padding-block:8px}
 .stk{min-height:clamp(44px,8vh,58px)}
 .stk .e{font-size:clamp(1.3rem,3.6vh,1.7rem)}
 @media (min-aspect-ratio:13/10){
-  #view.v-syl,#view.v-word,#view.v-guess,#view.v-sent,#view.v-soup,#view.v-build,#view.v-pairs{grid-template-columns:minmax(0,1fr) clamp(220px,30vw,300px)}
+  #view.v-syl,#view.v-word,#view.v-guess,#view.v-sent,#view.v-soup,#view.v-build,#view.v-pairs,#view.v-write,#view.v-quiz,#view.v-order{grid-template-columns:minmax(0,1fr) clamp(220px,30vw,300px)}
   .fam{grid-template-columns:repeat(5,minmax(0,1fr))}
   .tiles{grid-auto-rows:minmax(0,220px);align-content:center}
   #view>.tiles{flex:1 1 auto}
@@ -412,6 +412,84 @@ body{padding-block:8px}
 .cursive .wl li{font-size:.95rem}
 .cursive .label b{font-size:1.2rem}
 @media (max-width:380px){.top{gap:4px}.top .ctl{min-width:44px;padding:0 4px}.top .case{padding:0 2px}.case button{min-width:36px;padding:0 2px}.stars{padding:0 8px;gap:4px}}
+
+/* ---- 1.4: niveles nuevos y juegos nuevos ---- */
+.lvbox .chips{flex-wrap:nowrap}
+.lvbox .chip,.v-album .chip{padding:0 clamp(7px,2.4vw,16px);font-size:clamp(.8rem,3.5vw,.95rem);gap:4px}
+.lvbox .chip svg{width:14px;height:14px}
+.v-home .tiles,.v-games .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+#view.v-games>.tiles{flex:1 1 auto;grid-auto-rows:minmax(min-content,1fr);max-height:900px}
+.v-tales .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v-tales .tile .t-title{font-size:clamp(1rem,min(4.4vw,2.6vh),1.4rem)}
+.upper .story{font-size:clamp(1rem,min(4.6vw,2.8vh),1.7rem)}
+.upper .story.xl{font-size:clamp(.9rem,min(4vw,2.35vh),1.45rem)}
+.upper .twist .story{font-size:clamp(1.2rem,min(5.8vw,3.9vh),2.4rem)}
+.v-tales .tile .sample{font-size:clamp(2.2rem,6vh,3.4rem)}
+.cursive .v-tales .tile .t-title{font-family:var(--font-liga);font-weight:400;font-size:clamp(.85rem,min(3.6vw,2.2vh),1.15rem);line-height:1.6}
+.opts.pics.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.o2,.opts.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.o3{grid-template-columns:minmax(0,1fr)}
+.opts.syls.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt.tx{padding:clamp(8px,1.7vh,16px) 10px;font-size:clamp(1.3rem,min(6vw,4vh),2.1rem);overflow-wrap:normal}
+.opts.col .opt.tx{font-size:clamp(1.1rem,min(5vw,3.2vh),1.6rem)}
+.cursive .opt.tx{font-size:clamp(1.05rem,min(4.8vw,3vh),1.6rem);line-height:1.7;padding-block:4px}
+.cursive .opts.col .opt.tx{font-size:clamp(.95rem,min(4.2vw,2.6vh),1.3rem)}
+.sent.long{font-size:clamp(1.35rem,min(6.2vw,4.2vh),2.3rem)}
+.cursive .sent.long{font-size:clamp(1.1rem,min(5vw,3.2vh),1.8rem)}
+.sent.plain{display:block;margin:0;text-wrap:balance}
+.sent.target{font-size:clamp(2rem,min(11vw,8vh),4rem);color:var(--syl-b)}
+.gapw{display:flex;justify-content:center;align-items:center;width:100%;white-space:nowrap;font:700 var(--wsize,3rem)/1.3 var(--font-read)}
+.gapw .hole{flex:none;width:1.7em;height:1.15em;margin-inline:.12em;border:4px dashed var(--indigo);border-radius:14px;background:var(--surface-2)}
+.row.keep{min-height:50px}
+.slots.small,.bank.small{gap:6px}
+.small .slot,.small .piece{min-width:44px;height:clamp(44px,6.5vh,56px)}
+.small .piece{padding:0 8px;font-size:clamp(1.4rem,min(6vw,3.8vh),2rem)}
+.slots.line{align-content:center;gap:6px;min-height:clamp(52px,14vh,130px);padding:6px;border-bottom:4px solid var(--line)}
+.ord .bank{gap:6px}
+.piece.wd{min-width:44px;height:clamp(40px,6vh,56px);padding:0 10px;font-size:clamp(1.05rem,min(4.8vw,3vh),1.7rem)}
+.cursive .piece.wd{font-size:clamp(.9rem,min(4vw,2.4vh),1.35rem)}
+.ord>.big-emoji{font-size:clamp(2.4rem,8vh,5rem)}
+.tale-t{margin:0;font:800 clamp(1.3rem,min(6vw,4vh),2rem)/1.15 var(--font-display)}
+.story{margin:0;max-width:34em;text-align:left;font:400 clamp(1.15rem,min(5.2vw,3.2vh),1.9rem)/1.55 var(--font-read)}
+.cursive .story{font-size:clamp(.95rem,min(4.2vw,2.5vh),1.45rem);line-height:1.95}
+@media (min-aspect-ratio:13/10){
+  .v-home .tiles,.v-tales .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .v-games .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .v-games .tile .sample{font-size:clamp(1rem,min(2vw,4vh),1.8rem)}
+  .v-games .tile .t-title{font-size:clamp(.95rem,min(1.8vw,3.4vh),1.5rem)}
+  .lvbox .chips{flex-wrap:wrap}
+  .lvbox .chip{padding:0 10px}
+  #view.v-syl>.fam{grid-row:2/4}
+  .card:has(>.big-emoji)>.big-emoji{grid-row:1/7}
+  .story{font-size:clamp(1rem,min(2.6vw,5vh),1.9rem)}
+  .cursive .story{font-size:clamp(.85rem,min(2vw,3.9vh),1.45rem)}
+  .opts.o3:not(.col){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sent.long{font-size:clamp(1.2rem,min(3vw,6vh),2.3rem)}
+  .slots.line{min-height:clamp(44px,18vh,130px)}
+}
+.v-games .tile{padding:10px 8px}
+.v-games .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v-games .tile .sample{font-size:clamp(.95rem,min(4.2vw,2.8vh),1.6rem)}
+.v-games .tile .t-title{font-size:clamp(.7rem,min(3.3vw,2.6vh),1.4rem)}
+.card:has(>.bank)>.big-emoji{animation:none}
+@media (max-width:639px){.v-games .t-sub{display:none}}
+.v-tales .tiles{flex:1 1 auto;grid-auto-rows:minmax(min-content,150px);align-content:start}
+.flash{width:100%;min-height:clamp(84px,17vh,170px);display:grid;place-items:center}
+.story.xl{font-size:clamp(1rem,min(4.5vw,2.7vh),1.6rem);line-height:1.45}
+.cursive .story.xl{font-size:clamp(.82rem,min(3.6vw,2.05vh),1.25rem);line-height:1.8}
+.twist .story{text-align:center;text-wrap:balance;font-weight:700;font-size:clamp(1.5rem,min(7vw,4.6vh),2.8rem)}
+.cursive .twist .story{font-weight:400;font-size:clamp(1.15rem,min(5.4vw,3.4vh),2rem)}
+@media (max-aspect-ratio:13/10) and (max-height:700px){
+  .syl-grid{grid-auto-rows:minmax(0,17vh)}
+  .soup{width:min(100%,36vh)}
+}
+@media (min-aspect-ratio:13/10){
+  .v-games .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .v-games .tile .sample{font-size:clamp(.95rem,min(1.7vw,4vh),1.6rem)}
+  .v-games .tile .t-title{font-size:clamp(.85rem,min(1.55vw,3.4vh),1.35rem)}
+  .story.xl{font-size:clamp(.95rem,min(2.1vw,4vh),1.6rem)}
+  .cursive .story.xl{font-size:clamp(.8rem,min(1.6vw,3vh),1.25rem);line-height:1.7}
+}
 </style>
 </head>
 <body>
@@ -430,7 +508,7 @@ body{padding-block:8px}
 (function(){
 'use strict';
 var KEY='leo-con-rebeca-v1';
-var VERSION='1.3';
+var VERSION='1.4';
 
 /* ---------- contenido ---------- */
 var SYL=[
@@ -443,8 +521,32 @@ var SYL=[
   {l:'d',s:['da','de','di','do','du']},
   {l:'b',s:['ba','be','bi','bo','bu']},
   {l:'c',s:['ca','co','cu']},
-  {l:'f',s:['fa','fe','fi','fo','fu']}
+  {l:'f',s:['fa','fe','fi','fo','fu']},
+  /* g:2 = letras más difíciles; n = nombre que se enseña cuando no basta con la letra */
+  {l:'r',g:2,s:['ra','re','ri','ro','ru']},
+  {l:'g',g:2,n:'G · Gu',s:['ga','gue','gui','go','gu']},
+  {l:'j',g:2,s:['ja','je','ji','jo','ju']},
+  {l:'ll',g:2,s:['lla','lle','lli','llo','llu']},
+  {l:'ñ',g:2,s:['ña','ñe','ñi','ño','ñu']},
+  {l:'ch',g:2,s:['cha','che','chi','cho','chu']},
+  {l:'v',g:2,s:['va','ve','vi','vo','vu']},
+  {l:'z',g:2,n:'Z · C',s:['za','ce','ci','zo','zu']},
+  {l:'h',g:2,s:['ha','he','hi','ho','hu']},
+  {l:'q',g:2,n:'C · Qu',s:['ca','que','qui','co','cu']},
+  /* g:3 = sílabas trabadas */
+  {l:'pl',g:3,s:['pla','ple','pli','plo','plu']},
+  {l:'bl',g:3,s:['bla','ble','bli','blo','blu']},
+  {l:'cl',g:3,s:['cla','cle','cli','clo','clu']},
+  {l:'fl',g:3,s:['fla','fle','fli','flo','flu']},
+  {l:'pr',g:3,s:['pra','pre','pri','pro','pru']},
+  {l:'br',g:3,s:['bra','bre','bri','bro','bru']},
+  {l:'tr',g:3,s:['tra','tre','tri','tro','tru']},
+  {l:'cr',g:3,s:['cra','cre','cri','cro','cru']},
+  {l:'fr',g:3,s:['fra','fre','fri','fro','fru']},
+  {l:'gr',g:3,s:['gra','gre','gri','gro','gru']}
 ];
+SYL.forEach(function(f){f.g=f.g||1;});
+var SYLG=[[1,'Fáciles'],[2,'Difíciles'],[3,'Trabadas']];
 var WORDS=[
   ['casa','🏠','ca-sa',1],['gato','🐱','ga-to',1],['pato','🦆','pa-to',1],['luna','🌙','lu-na',1],
   ['mano','✋','ma-no',1],['mono','🐵','mo-no',1],['rana','🐸','ra-na',1],['vaca','🐮','va-ca',1],
@@ -456,7 +558,23 @@ var WORDS=[
   ['tomate','🍅','to-ma-te',2],['helado','🍦','he-la-do',2],['conejo','🐰','co-ne-jo',2],['jirafa','🦒','ji-ra-fa',2],
   ['tortuga','🐢','tor-tu-ga',2],['manzana','🍎','man-za-na',2],['plátano','🍌','plá-ta-no',2],
   ['mariposa','🦋','ma-ri-po-sa',3],['elefante','🐘','e-le-fan-te',3],['estrella','⭐','es-tre-lla',3],
-  ['cocodrilo','🐊','co-co-dri-lo',3],['zanahoria','🥕','za-na-ho-ria',3],['bicicleta','🚲','bi-ci-cle-ta',3]
+  ['cocodrilo','🐊','co-co-dri-lo',3],['zanahoria','🥕','za-na-ho-ria',3],['bicicleta','🚲','bi-ci-cle-ta',3],
+  ['niña','👧','ni-ña',2], ['piña','🍍','pi-ña',2], ['reloj','⌚','re-loj',2], ['árbol','🌳','ár-bol',2],
+  ['flor','🌸','flor',2], ['globo','🎈','glo-bo',2], ['libro','📕','li-bro',2], ['silla','🪑','si-lla',2],
+  ['cerdo','🐷','cer-do',2], ['tigre','🐯','ti-gre',2], ['abeja','🐝','a-be-ja',2], ['maleta','🧳','ma-le-ta',2],
+  ['zapato','👟','za-pa-to',2],
+  ['guitarra','🎸','gui-ta-rra',3], ['serpiente','🐍','ser-pien-te',3], ['ballena','🐳','ba-lle-na',3], ['dinosaurio','🦖','di-no-sau-rio',3],
+  ['caracol','🐌','ca-ra-col',3], ['pingüino','🐧','pin-güi-no',3], ['paraguas','☂️','pa-ra-guas',3], ['sombrero','👒','som-bre-ro',3],
+  ['castillo','🏰','cas-ti-llo',3], ['princesa','👸','prin-ce-sa',3], ['camiseta','👕','ca-mi-se-ta',3], ['teléfono','📱','te-lé-fo-no',3],
+  ['hormiga','🐜','hor-mi-ga',3], ['naranja','🍊','na-ran-ja',3], ['calabaza','🎃','ca-la-ba-za',3], ['ambulancia','🚑','am-bu-lan-cia',3],
+  ['sandía','🍉','san-dí-a',3], ['tijeras','✂️','ti-je-ras',3], ['cangrejo','🦀','can-gre-jo',3], ['corazón','❤️','co-ra-zón',3],
+  ['helicóptero','🚁','he-li-cóp-te-ro',4], ['hipopótamo','🦛','hi-po-pó-ta-mo',4], ['rinoceronte','🦏','ri-no-ce-ron-te',4], ['ordenador','💻','or-de-na-dor',4],
+  ['astronauta','👩‍🚀','as-tro-nau-ta',4], ['murciélago','🦇','mur-cié-la-go',4], ['hamburguesa','🍔','ham-bur-gue-sa',4], ['semáforo','🚦','se-má-fo-ro',4],
+  ['microscopio','🔬','mi-cros-co-pio',4], ['telescopio','🔭','te-les-co-pio',4], ['saltamontes','🦗','sal-ta-mon-tes',4], ['autobús','🚌','au-to-bús',4],
+  ['aguacate','🥑','a-gua-ca-te',4], ['chocolate','🍫','cho-co-la-te',4], ['calcetines','🧦','cal-ce-ti-nes',4], ['unicornio','🦄','u-ni-cor-nio',4],
+  ['orangután','🦧','o-ran-gu-tán',4], ['escorpión','🦂','es-cor-pión',4], ['cumpleaños','🎂','cum-ple-a-ños',4], ['espaguetis','🍝','es-pa-gue-tis',4],
+  ['lagartija','🦎','la-gar-ti-ja',4], ['termómetro','🌡️','ter-mó-me-tro',4], ['paracaídas','🪂','pa-ra-ca-í-das',4], ['extraterrestre','👽','ex-tra-te-rres-tre',4],
+  ['rompecabezas','🧩','rom-pe-ca-be-zas',4]
 ].map(function(a){return {w:a[0],e:a[1],s:a[2].split('-'),lv:a[3]};});
 var SENT=[
   ['Mi mamá me ama.','💛'],['El sol es amarillo.','🌞'],['Rebeca lee un libro.','📖'],
@@ -464,12 +582,106 @@ var SENT=[
   ['Yo como una manzana.','🍎'],['La luna sale de noche.','🌙'],['Me gusta el helado.','🍦'],
   ['La vaca da leche.','🐮'],['El pato nada en el lago.','🦆'],['El oso duerme en su cueva.','🐻'],
   ['Hoy es un día muy bonito.','🌈'],['La mariposa vuela en el jardín.','🦋']
-].map(function(a){return {t:a[0],e:a[1]};});
-var LEVELS=[[1,'Fácil'],[2,'Medio'],[3,'Difícil']];
+].map(function(a){return {t:a[0],e:a[1],g:1};}).concat([
+  ['El perro de mi abuela corre detrás de la pelota.','🐕'],['La niña lleva un paraguas porque está lloviendo.','☔'],
+  ['El tigre duerme la siesta debajo de un árbol.','🐯'],['En la granja hay gallinas, cerdos y caballos.','🐔'],
+  ['Mi hermano toca la guitarra todas las tardes.','🎸'],['El dragón verde vive en un castillo.','🐉'],
+  ['Los niños juegan al fútbol en el patio.','⚽'],['La abeja busca flores para hacer miel.','🐝'],
+  ['Quiero un bocadillo de queso y un zumo.','🥪'],['El tren cruza el puente muy deprisa.','🚂'],
+  ['Las estrellas brillan en el cielo por la noche.','⭐'],['¿Quieres jugar conmigo en el recreo?','🤸']
+].map(function(a){return {t:a[0],e:a[1],g:2};}),[
+  ['Cuando sea mayor, quiero ser astronauta y viajar a la Luna.','👩‍🚀'],['El murciélago duerme de día y sale a cazar por la noche.','🦇'],
+  ['¿Sabes por qué las jirafas tienen el cuello tan largo?','🦒'],['Mi abuelo me cuenta un cuento antes de apagar la luz.','📖'],
+  ['La bruja preparó una sopa con tres ranas y un zapato viejo.','🧙‍♀️'],['Si terminas los deberes pronto, iremos a la piscina.','🏊'],
+  ['El cocodrilo abrió la boca y enseñó todos sus dientes.','🐊'],['¡Qué frío! Ponte el gorro, la bufanda y los guantes.','🧣'],
+  ['El explorador encontró un tesoro escondido debajo del puente.','🗺️'],['Ayer plantamos unas semillas y hoy ha salido una flor.','🌱']
+].map(function(a){return {t:a[0],e:a[1],g:3};}));
+var LEVELS=[[1,'Fácil'],[2,'Medio'],[3,'Difícil'],[4,'Experto']];
+var TIERS=[[1,'Fácil'],[2,'Medio'],[3,'Difícil']];
+
+/* Verdad o mentira: [frase, es verdad], por nivel */
+var TRUTH={
+1:[['El perro ladra.',1],['La vaca tiene alas.',0],['El sol da calor.',1],['Los peces viven en el agua.',1],['El gato come piedras.',0],
+  ['La nieve es negra.',0],['El limón es ácido.',1],['Un coche tiene ruedas.',1],['La rana lee libros.',0],['La luna es cuadrada.',0]],
+2:[['Por la noche sale el sol.',0],['Las abejas hacen miel.',1],['El elefante es más pequeño que el ratón.',0],['En invierno hace más frío que en verano.',1],
+  ['Una semana tiene siete días.',1],['Los caballos ponen huevos.',0],['Para cortar papel usamos unas tijeras.',1],['Los pájaros tienen plumas y pico.',1],
+  ['El helado se hace en el horno.',0],['La tortuga corre más que el caballo.',0]],
+3:[['Si hoy es lunes, mañana será martes.',1],['Si tengo tres manzanas y me como una, me quedan dos.',1],['El caracol lleva su casa encima y camina muy deprisa.',0],
+  ['Los murciélagos duermen colgados boca abajo.',1],['Antes de ducharnos nos ponemos el abrigo y los zapatos.',0],['El desayuno es antes que la comida y la cena.',1],
+  ['Las ballenas son muy grandes y viven en los árboles.',0],['Cuando el semáforo está en rojo, los coches tienen que parar.',1],
+  ['El bombero apaga fuegos y el panadero hace pan.',1],['Enero es el último mes del año.',0],['Un triángulo tiene cuatro lados.',0]]
+};
+/* El intruso: tres del grupo, el intruso y qué son los demás */
+var ODD={
+1:[['perro','gato','vaca','mesa','animales'],['pera','uva','manzana','coche','frutas'],['rojo','azul','verde','pan','colores'],['falda','gorro','abrigo','luna','ropa'],
+  ['mamá','papá','abuela','lápiz','de la familia'],['mano','pie','nariz','queso','partes del cuerpo'],['coche','tren','barco','flor','para viajar'],['muñeca','pelota','cometa','leche','juguetes']],
+2:[['águila','paloma','mariposa','caballo','animales que vuelan'],['pulpo','ballena','tiburón','gallina','animales del mar'],['agua','leche','zumo','bocadillo','bebidas'],
+  ['lápiz','goma','cuaderno','almohada','cosas del colegio'],['silla','mesa','armario','tomate','muebles'],['guitarra','tambor','piano','tijeras','instrumentos'],
+  ['lechuga','zanahoria','cebolla','chocolate','verduras'],['lluvia','nieve','viento','zapato','del tiempo que hace']],
+3:[['lunes','martes','jueves','enero','días de la semana'],['abril','agosto','octubre','domingo','meses del año'],['plátano','naranja','fresa','lechuga','frutas'],
+  ['círculo','cuadrado','triángulo','amarillo','formas'],['hormiga','mosca','abeja','ratón','insectos'],['bombero','médica','panadera','hospital','personas que trabajan'],
+  ['cuchara','tenedor','cuchillo','cepillo','para comer'],['hielo','nieve','helado','hoguera','cosas frías']]
+};
+/* Rimas: palabra, la que rima y dos que no (tampoco en asonante: sería una pregunta injusta) */
+var RHYME={
+1:[['gato','pato','gota','mesa'],['casa','masa','cosa','vaso'],['luna','cuna','luz','nube'],['mano','hermano','mono','mesa'],['rana','lana','reno','ropa'],
+  ['boca','foca','beso','cama'],['queso','beso','casa','quita'],['cama','rama','cuna','codo'],['pera','cera','pelo','mira'],['dedo','miedo','dado','nido']],
+2:[['ratón','botón','ratita','torre'],['pelota','gaviota','pelo','paleta'],['castillo','anillo','casa','cuchara'],['conejo','espejo','cometa','camisa'],['camión','avión','camino','cama'],
+  ['flor','calor','flauta','faro'],['estrella','botella','escoba','castaña'],['cuchara','cara','cuchillo','lechuga'],['tomate','chocolate','tomillo','maleta'],['ventana','campana','verano','ventilador']],
+3:[['elefante','gigante','elegido','valiente'],['mariposa','hermosa','marinero','maleta'],['bailarina','piscina','bailador','barco'],['princesa','fresa','principio','corona'],
+  ['zapatero','sombrero','zapatilla','tijera'],['jardinero','marinero','jardín','madera'],['calabaza','terraza','calabacín','cabeza'],['hermano','verano','hormiga','hermosa'],
+  ['caracol','girasol','caramelo','camello'],['canción','corazón','cantante','camisa'],['bicicleta','galleta','bigote','camino'],['escalera','pulsera','escalón','estudio']]
+};
+/* Cuentos: en cada pregunta la primera respuesta es la buena (se barajan). El id se guarda en el progreso */
+var TALES=[
+{id:'tito',g:1,e:'🐱',n:'El gato Tito',t:'Tito es un gato negro. Vive en una casa con Ana. Tito duerme en el sofá.',
+ q:[['¿De qué color es Tito?','Negro','Blanco','Rojo'],['¿Con quién vive?','Con Ana','Con Luis','Con un perro'],['¿Dónde duerme?','En el sofá','En la cama','En el patio']]},
+{id:'pelota',g:1,e:'⚽',n:'La pelota',t:'Rebeca tiene una pelota roja. La pelota cae al lago. Un pato la empuja y Rebeca la coge.',
+ q:[['¿Qué tiene Rebeca?','Una pelota','Una muñeca','Una cometa'],['¿Dónde cae?','Al lago','Al pozo','A la cama'],['¿Quién la ayuda?','Un pato','Un perro','Su papá']]},
+{id:'sopa',g:1,e:'🍲',n:'La sopa',t:'Papá hace sopa. Le pone patata, tomate y sal. La sopa quema y Leo sopla.',
+ q:[['¿Quién hace la sopa?','Papá','Mamá','Leo'],['¿Qué le pone?','Patata y tomate','Fresas y nata','Pan y queso'],['¿Por qué sopla Leo?','Porque quema','Porque juega','Porque tiene sueño']]},
+{id:'caracol',g:2,e:'🐌',n:'El caracol Bruno',t:'Bruno es un caracol que quiere llegar al árbol. Sale por la mañana y camina despacio. Una hormiga le dice: «¡No vas a llegar nunca!». Bruno sigue y sigue. Por la noche llega y se come una hoja verde.',
+ q:[['¿Adónde quiere llegar Bruno?','Al árbol','Al río','A su casa'],['¿Cuándo llega?','Por la noche','Por la mañana','Nunca'],['¿Qué se come?','Una hoja verde','Una flor','Una manzana']]},
+{id:'lluvia',g:2,e:'☔',n:'Día de lluvia',t:'Rebeca quería ir al parque, pero empezó a llover. Su abuela sacó una caja con telas y botones. Juntas hicieron un títere con forma de ratón. Al final, Rebeca quería que lloviera otro día más.',
+ q:[['¿Por qué no fue al parque?','Porque llovía','Porque era de noche','Porque estaba enferma'],['¿Qué hicieron?','Un títere','Una tarta','Un dibujo'],['¿Cómo lo pasó Rebeca?','Muy bien','Muy mal','Se aburrió']]},
+{id:'diente',g:2,e:'🦷',n:'El diente de Marcos',t:'A Marcos se le mueve un diente. Muerde una manzana y, ¡plof!, el diente se cae. Marcos lo guarda debajo de la almohada. Por la mañana encuentra una moneda y una nota del Ratón Pérez.',
+ q:[['¿Qué muerde Marcos?','Una manzana','Un bocadillo','Una zanahoria'],['¿Dónde guarda el diente?','Debajo de la almohada','En una caja','En el bolsillo'],['¿Qué encuentra?','Una moneda y una nota','Un juguete','Otro diente']]},
+{id:'bruja',g:3,e:'🧙‍♀️',n:'La bruja despistada',t:'La bruja Brígida preparaba una poción para volar. En lugar de plumas echó tres cebollas, porque no llevaba las gafas puestas. Cuando la probó, no voló nada, pero empezó a llorar sin parar. Su gato le trajo las gafas y los dos se rieron mucho.',
+ q:[['¿Para qué era la poción?','Para volar','Para dormir','Para crecer'],['¿Por qué se equivocó?','No llevaba las gafas','Tenía mucha prisa','El gato la empujó'],['¿Por qué lloraba la bruja?','Por las cebollas','Porque estaba triste','Porque se cayó']]},
+{id:'tesoro',g:3,e:'🗺️',n:'El tesoro del faro',t:'Clara y Hugo encontraron un mapa dentro de una botella. El mapa decía: «Contad veinte pasos desde el faro y cavad». Encontraron un cofre, pero no tenía oro. Estaba lleno de cuentos antiguos. «¡Es mejor que el oro!», gritó Clara.',
+ q:[['¿Dónde estaba el mapa?','Dentro de una botella','Dentro del cofre','Dentro del faro'],['¿Cuántos pasos había que contar?','Veinte','Doce','Treinta'],['¿Qué había en el cofre?','Cuentos antiguos','Monedas de oro','Nada']]},
+{id:'dragon',g:3,e:'🐉',n:'El dragón sin fuego',t:'Drago era un dragón que no sabía echar fuego. Cuando soplaba, solo le salían burbujas. Los otros dragones se burlaban de él. Un día se incendió el bosque y Drago sopló con todas sus fuerzas. Las burbujas apagaron las llamas y todos le dieron las gracias.',
+ q:[['¿Qué le salía al soplar?','Burbujas','Fuego','Humo'],['¿Qué pasó en el bosque?','Hubo un incendio','Nevó mucho','Se perdió un niño'],['¿Cómo ayudó Drago?','Apagó las llamas','Llamó a los bomberos','Se fue volando']]},
+{id:'nieve',g:2,e:'⛄',n:'El muñeco de nieve',t:'Anoche nevó en el pueblo. Lucía y su hermano hicieron un muñeco en el patio. Le pusieron una zanahoria de nariz y un gorro viejo. Al día siguiente salió el sol y el muñeco desapareció. En el suelo solo quedaban el gorro, un charco y un conejo comiéndose la nariz.',
+ q:[['¿Dónde hicieron el muñeco?','En el patio','En el parque','En el colegio'],['¿Por qué desapareció?','El sol lo derritió','Se lo llevó un perro','Lo rompió Lucía'],['¿Qué se comía el conejo?','La zanahoria','El gorro','Una lechuga']]},
+{id:'biblio',g:2,e:'📚',n:'Un ruido en la biblioteca',t:'En la biblioteca nadie podía hablar. De pronto se oyó un ruido muy raro: ¡rrr, rrr! Todos miraron a Hugo, pero él estaba leyendo. La bibliotecaria buscó entre los libros. Detrás de los cuentos de piratas dormía un gato gordo que roncaba.',
+ q:[['¿Dónde ocurre el cuento?','En la biblioteca','En un barco pirata','En el cine'],['¿Quién hacía el ruido?','Un gato','Hugo','La bibliotecaria'],['¿Qué hacía el gato?','Dormía y roncaba','Leía un cuento','Buscaba ratones']]},
+{id:'estrella',g:3,e:'🌠',n:'La estrella que tenía miedo',t:'Había una estrella pequeña que tenía miedo a la oscuridad. Cada noche cerraba los ojos y se apagaba. Una noche, un barco se perdió en el mar porque el cielo estaba muy negro. La estrella oyó gritar a los marineros y, aunque temblaba, abrió los ojos y brilló más que nunca. El barco encontró el camino a casa. Desde entonces, la estrella ya no se apaga: sabe que alguien puede necesitar su luz.',
+ q:[['¿De qué tenía miedo la estrella?','De la oscuridad','Del mar','De los barcos'],['¿Por qué se perdió el barco?','Porque no había luz','Porque se rompió','Porque llovía'],['¿Por qué ya no se apaga?','Para poder ayudar','Porque no tiene sueño','Porque es de día']]},
+{id:'robot',g:3,e:'🤖',n:'El robot cocinero',t:'La inventora Marta construyó un robot para que hiciera la cena. El primer día, el robot leyó mal la receta y puso azúcar en lugar de sal. Los macarrones sabían a caramelo. El segundo día confundió el tomate con la pintura roja y nadie quiso probar la pizza. Marta pensó un momento y le limpió los ojos con un paño: ¡estaban llenos de harina! Aquella noche cenaron la mejor tortilla del mundo.',
+ q:[['¿Qué puso en vez de sal?','Azúcar','Harina','Pintura'],['¿Por qué se equivocaba el robot?','Tenía los ojos sucios','No sabía leer','Estaba enfadado'],['¿Qué cenaron al final?','Una tortilla','Una pizza','Macarrones']]}
+];
+/* Trabalenguas populares, para leer varias veces cada vez con más soltura */
+var TWIST=[
+{id:'t-tigres',e:'🐯',n:'Tres tigres',t:'Tres tristes tigres tragaban trigo en un trigal.'},
+{id:'t-coco',e:'🥥',n:'Poco coco',t:'Como poco coco como, poco coco compro.'},
+{id:'t-clavito',e:'🔨',n:'Pablito',t:'Pablito clavó un clavito. ¿Qué clavito clavó Pablito?'},
+{id:'t-pepe',e:'🥔',n:'Pepe Pecas',t:'Pepe Pecas pica papas con un pico. Con un pico pica papas Pepe Pecas.'},
+{id:'t-cuentos',e:'📚',n:'Cuentos',t:'Cuando cuentes cuentos, cuenta cuántos cuentos cuentas.'},
+{id:'t-roque',e:'🐶',n:'San Roque',t:'El perro de San Roque no tiene rabo, porque Ramón Ramírez se lo ha robado.'},
+{id:'t-erre',e:'🚂',n:'Erre con erre',t:'Erre con erre, guitarra; erre con erre, barril. ¡Qué rápido ruedan las ruedas del ferrocarril!'},
+{id:'t-cielo',e:'🧱',n:'El cielo',t:'El cielo está enladrillado. ¿Quién lo desenladrillará? El desenladrillador que lo desenladrille, buen desenladrillador será.'}
+];
 
 /* ---------- estado ---------- */
-var state={syl:[],words:[],sent:[],games:0,upper:false,cursive:false,sound:true,level:1};
+var state={syl:[],words:[],sent:[],games:0,upper:false,cursive:false,sound:true,level:1,open:0,tier:2,tales:[],best:{}};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);Object.keys(state).forEach(function(k){if(p&&p[k]!==undefined)state[k]=p[k];});}}catch(e){}
+/* Rebeca ya sabe leer: los tres primeros niveles están abiertos y solo se gana el Experto.
+   Lo abierto se guarda en state.open para que añadir palabras no vuelva a cerrar ningún nivel. */
+var FREE=3;
+function bump(){while(state.open<LEVELS.length){var p=lvProgress(state.open);if(p.own<p.need)break;state.open++;}}
+state.open=Math.min(LEVELS.length,Math.max(FREE,state.open||0,state.level||1));
+bump();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 var screen={name:'home'};
 
@@ -496,19 +708,21 @@ function lvProgress(lv){
   var own=pool.filter(function(w){return state.words.indexOf(w.w)>-1;}).length;
   return {own:own,total:pool.length,need:Math.ceil(pool.length*0.7)};
 }
-function lvOpen(lv){if(lv<=1)return true;var p=lvProgress(lv-1);return p.own>=p.need;}
-function maxOpen(){return lvOpen(3)?3:(lvOpen(2)?2:1);}
+function lvOpen(lv){return lv<=state.open;}
+function sents(){return SENT.filter(function(x){return x.g===state.tier;});}
+function isOwn(w){return state.words.indexOf(w.w)>-1;}
+function isRead(x){return state.sent.indexOf(x.t)>-1;}
 function award(w){
   if(state.words.indexOf(w)>-1)return false;
-  var before=maxOpen();
-  state.words.push(w);save();
-  var after=maxOpen();
+  var before=state.open;
+  state.words.push(w);bump();save();
+  var after=state.open;
   if(after>before){screen.levelUp=after;setTimeout(function(){tone([523,659,784,1047]);},350);}
   return true;
 }
-function totalStars(){return state.syl.length+state.words.length+state.sent.length+(state.games||0);}
+function totalStars(){return state.syl.length+state.words.length+state.sent.length+state.tales.length+(state.games||0);}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-function wsize(w){var n=w.length;return n<=4?'clamp(2.6rem,min(17vw,11vh),6rem)':n<=6?'clamp(2.4rem,min(14vw,9.5vh),5rem)':'clamp(2rem,min(11.5vw,8vh),4.4rem)';}
+function wsize(w){var n=w.length;return n<=4?'clamp(2.6rem,min(17vw,11vh),6rem)':n<=6?'clamp(2.4rem,min(14vw,9.5vh),5rem)':n<=9?'clamp(2rem,min(11.5vw,8vh),4.4rem)':'clamp(1.4rem,min(8vw,7vh),3.6rem)';}
 
 /* ---------- voz y sonidos ---------- */
 var canSpeak=false,voice=null,cur=null,ac=null;
@@ -640,7 +854,7 @@ function listenFor(target,cb){
 }
 function grant(){
   if(screen.name==='word'){if(award(list()[screen.i].w)){screen.earned=true;chime();return true;}}
-  else if(screen.name==='sent'){var s=SENT[screen.i];if(state.sent.indexOf(s.t)<0){state.sent.push(s.t);save();screen.earned=true;chime();return true;}}
+  else if(screen.name==='sent'){var s=sents()[screen.i];if(state.sent.indexOf(s.t)<0){state.sent.push(s.t);save();screen.earned=true;chime();return true;}}
   return false;
 }
 function clearRead(){if(stopListen)stopListen();listenTok++;screen.listening=false;screen.miss=false;screen.heard='';screen.tries=0;}
@@ -668,10 +882,28 @@ function holdStart(el){holdEnd();el.classList.add('holding');holdT=setTimeout(fu
 function holdEnd(){if(holdT){clearTimeout(holdT);holdT=null;}var h=document.querySelector('.hold.holding');if(h)h.classList.remove('holding');}
 
 /* ---------- barra superior ---------- */
+function backTo(){
+  if(screen.name==='tale'&&!screen.t.q)return 'games';
+  if(screen.name==='tale'||(screen.name==='quiz'&&screen.q.kind==='tale'))return 'tales';
+  return /^(guess|soup|build|write|pairs|quiz|order)$/.test(screen.name)?'games':'home';
+}
+function tierChips(){
+  return '<div class="lvbox"><div class="chips" role="group" aria-label="Nivel">'+TIERS.map(function(l){
+    return '<button class="chip" data-act="tier" data-v="'+l[0]+'" aria-pressed="'+(state.tier===l[0])+'"><span>'+l[1]+'</span></button>';
+  }).join('')+'</div></div>';
+}
+function dotsHtml(g){
+  return '<div class="dots" aria-hidden="true">'+g.qs.map(function(_,k){return '<i class="'+((k<g.n||(k===g.n&&g.solved))?'done':(k===g.n?'now':''))+'"></i>';}).join('')+'</div>';
+}
+function endCard(e,txt,again){
+  return '<div class="card center"><div class="big-emoji" aria-hidden="true">'+e+'</div><h2 class="big-title">¡Muy bien!</h2><p class="prompt">'+txt+'</p>'+
+    '<div class="row"><button class="btn primary" data-act="'+again+'">Jugar otra vez</button><button class="btn" data-act="home">Más juegos</button></div></div>';
+}
 function chrome(){
   $('#starN').textContent=totalStars();
   $('#btnHome').hidden=(screen.name==='home');
-  $('#btnHome').innerHTML=IC.home;
+  var bk=backTo();$('#btnHome').innerHTML=bk==='home'?IC.home:IC.left;
+  $('#btnHome').setAttribute('aria-label',bk==='home'?'Volver al inicio':(bk==='games'?'Volver a los juegos':'Volver a los cuentos'));
   var app=$('.app');app.classList.toggle('upper',state.upper);app.classList.toggle('cursive',state.cursive&&!state.upper);
   var kind=state.upper?'u':(state.cursive?'c':'l');
   document.querySelectorAll('.case button').forEach(function(b){var on=b.dataset.c===kind;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
@@ -688,7 +920,7 @@ function levelChips(simple){
     return '<button class="chip" data-act="level" data-v="'+l[0]+'" aria-pressed="'+(state.level===l[0])+'"'+(open?'':' disabled aria-label="Nivel '+l[1]+', bloqueado"')+'>'+(open?'':IC.lock)+'<span>'+l[1]+'</span></button>';
   }).join('')+'</div>';
   if(simple)return '<div class="lvbox">'+chips+'</div>';
-  var p=lvProgress(state.level),nextName=state.level<3?LEVELS[state.level][1]:null;
+  var p=lvProgress(state.level),nextName=state.level<LEVELS.length?LEVELS[state.level][1]:null;
   var info=(nextName&&!lvOpen(state.level+1))?p.own+' de '+p.need+' para abrir el nivel '+nextName:'Pegatinas del nivel: '+p.own+' de '+p.total;
   var tail=screen.confirmLv?
     '<div class="confirm"><span>¿Volver al nivel Fácil y borrar las pegatinas?</span><button class="btn" data-act="lv-reset-no">No</button><button class="btn sun" data-act="lv-reset-yes">Sí</button></div>':
@@ -743,18 +975,52 @@ function fitLiga(){
   lw.style.background='linear-gradient(90deg,'+stops.join(',')+') 0 0/100% '+cut+'px no-repeat,linear-gradient(90deg,'+low.join(',')+') 0 '+cut+'px/100% 100% no-repeat';lw.classList.add('painted');
   pauta.style.setProperty('--base',base+'px');pauta.style.setProperty('--mid',(base-ex)+'px');
 }
-var fitT;window.addEventListener('resize',function(){clearTimeout(fitT);fitT=setTimeout(fitLiga,60);});
-try{document.fonts.load('400 40px "Playwrite ES"').then(fitLiga,function(){});document.fonts.addEventListener('loadingdone',fitLiga);}catch(e){}
+var fitT;window.addEventListener('resize',function(){clearTimeout(fitT);fitT=setTimeout(function(){fitLiga();fitWide();},60);});
+try{document.fonts.load('400 40px "Playwrite ES"').then(fitLiga,function(){});document.fonts.addEventListener('loadingdone',function(){fitLiga();fitWide();});}catch(e){}
 function tileHtml(t){return '<button class="tile '+t[1]+'" data-act="open" data-k="'+t[0]+'"><span class="sample txt">'+t[2]+'</span><span><span class="t-title" style="display:block">'+t[3]+'</span><span class="t-sub">'+t[4]+'</span></span></button>';}
+var GAMES=[
+  ['flash','t-coral','⚡ ⚡','Relámpago','Léela antes de que se vaya'],
+  ['twist','t-indigo','tres tigres','Trabalenguas','Contra el reloj'],
+  ['guess','t-sun','¿gato?','Adivina','Lee y busca'],
+  ['soup','t-indigo','S O L','Sopa de letras','Encuentra palabras'],
+  ['build','t-coral','ca + sa','Forma la palabra','Une las piezas'],
+  ['pairs','t-leaf','gato 🐱','Parejas','Busca las parejas'],
+  ['gap','t-indigo','to_te','Completa','Pon la sílaba que falta'],
+  ['write','t-leaf','p-e-z','Escribe','Letra a letra'],
+  ['order','t-sun','leo Yo','Ordena la frase','Pon las palabras en orden'],
+  ['truth','t-coral','¿Sí o no?','Verdad o mentira','Lee y piensa'],
+  ['odd','t-leaf','pera uva tren','El intruso','¿Cuál no va?'],
+  ['rhyme','t-indigo','ratón botón','Rimas','Suenan igual al final']
+];
+function vGames(){return '<h2 class="alb-title">¿A qué jugamos?</h2><div class="tiles">'+GAMES.map(tileHtml).join('')+'</div>';}
+function vTales(){
+  return tierChips()+'<div class="tiles">'+TALES.filter(function(t){return t.g===state.tier;}).map(function(t,k){
+    var ok=state.tales.indexOf(t.id)>-1;
+    return '<button class="tile '+['t-coral','t-indigo','t-leaf'][k%3]+'" data-act="tale" data-id="'+t.id+'"><span class="sample" aria-hidden="true">'+t.e+'</span><span><span class="t-title txt" style="display:block">'+t.n+'</span><span class="t-sub">'+(ok?'★ Leído':'Sin leer')+'</span></span></button>';
+  }).join('')+'</div>';
+}
+/* Lectura con reloj: palabras por minuto y récord propio por texto (state.best) */
+function nWords(t){return t.split(/\s+/).filter(function(x){return /[a-zñáéíóú]/i.test(x);}).length;}
+function vTale(){
+  var t=screen.t,tw=!t.q,best=state.best[t.id],c=screen.clock,msg='',cls='';
+  if(c==='on')msg='Lee en voz alta y toca «¡Ya está!» al terminar.';
+  else if(c){
+    if(c.fast){msg='¡Qué rápido! ¿Lo has leído entero? Prueba otra vez.';cls=' warn';}
+    else{msg=c.ppm+' palabras por minuto. '+(c.first?'¡Tu primera marca!':(c.rec?'¡Nuevo récord!':'Tu récord es '+best+'.'));cls=' good';}
+  }else msg=best?'Tu récord: '+best+' palabras por minuto.':(tw?'Léelo despacio y después, con reloj.':'');
+  var row=c==='on'?'<button class="btn sun" data-act="clock-stop">'+IC.check+'<span>¡Ya está!</span></button>':
+    '<button class="btn" data-act="tale-say">'+IC.speaker+'<span>Escuchar</span></button><button class="btn sun" data-act="clock-go"><span>⏱ '+(c||best?'Otra vez con reloj':'Leer con reloj')+'</span></button>'+
+    (tw?'<button class="btn primary" data-act="twist-next"><span>Otro</span>'+IC.right+'</button>':'<button class="btn primary" data-act="tale-q"><span>'+(screen.q?'Volver a las preguntas':'Preguntas')+'</span>'+IC.right+'</button>');
+  return '<div class="card center tale'+(tw?' twist':'')+'"><h2 class="tale-t"><span aria-hidden="true">'+t.e+'</span> '+t.n+'</h2><p class="story txt'+(t.t.length>330?' xl':'')+'">'+t.t+'</p>'+
+    '<p class="msg'+cls+'" id="msg" aria-live="polite">'+msg+'</p><div class="row">'+row+'</div></div>';
+}
 function vHome(){
   var tiles=[
-    ['syl','t-coral','ma me mi','Sílabas',state.syl.length+' de '+SYL.length],
-    ['word','t-indigo','ca·sa','Palabras','Nivel '+LEVELS[state.level-1][1]],
-    ['guess','t-sun','¿gato?','Adivina','Lee y busca'],
+    ['tales','t-coral','Érase una vez','Cuentos',state.tales.length+' de '+TALES.length],
     ['sent','t-leaf','Mi gato…','Frases',state.sent.length+' de '+SENT.length],
-    ['soup','t-indigo','S O L','Sopa de letras','Encuentra palabras'],
-    ['build','t-coral','ca + sa','Forma la palabra','Une las piezas'],
-    ['pairs','t-leaf','gato 🐱','Parejas','Busca las parejas'],
+    ['games','t-sun','🎲 🧩 🔎','Juegos',GAMES.length+' juegos'],
+    ['word','t-indigo','ca·sa','Palabras','Nivel '+LEVELS[state.level-1][1]],
+    ['syl','t-coral','bra bre bri','Sílabas',state.syl.length+' de '+SYL.length],
     ['album','t-plain',state.words.length+' / '+WORDS.length,'Pegatinas','Mi álbum']
   ];
   return noteHtml()+
@@ -764,8 +1030,12 @@ function vHome(){
     '<p class="ver">Versión '+VERSION+'</p>';
 }
 function vAlbum(){
+  var lv=screen.lv||state.level,pool=WORDS.filter(function(w){return w.lv===lv;});
   return '<h2 class="alb-title">Mis pegatinas · '+state.words.length+' de '+WORDS.length+'</h2>'+
-    '<div class="stickers">'+WORDS.map(function(w){
+    '<div class="chips" role="group" aria-label="Página del álbum">'+LEVELS.map(function(l){
+      return '<button class="chip" data-act="alb-lv" data-v="'+l[0]+'" aria-pressed="'+(lv===l[0])+'"><span>'+l[1]+'</span></button>';
+    }).join('')+'</div>'+
+    '<div class="stickers">'+pool.map(function(w){
       var on=state.words.indexOf(w.w)>-1;
       return '<button class="stk'+(on?' on':'')+'" '+(on?'data-act="say-album" data-w="'+w.w+'" aria-label="'+w.w+'"':'disabled aria-label="Pegatina por ganar"')+'><span class="e" aria-hidden="true">'+w.e+'</span>'+(on?'<span class="l txt">'+w.w+'</span>':'')+'</button>';
     }).join('')+'</div>'+
@@ -777,11 +1047,15 @@ function vAlbum(){
 function vSyl(){
   var i=screen.i,f=SYL[i],done=state.syl.indexOf(f.l)>-1,tapped=screen.tapped||[];
   var complete=tapped.length===f.s.length;
-  var fam='<div class="fam" role="group" aria-label="Familias de sílabas">'+SYL.map(function(x,k){
+  var grp='<div class="lvbox"><div class="chips" role="group" aria-label="Grupo de sílabas">'+SYLG.map(function(g){
+    return '<button class="chip" data-act="syl-g" data-v="'+g[0]+'" aria-pressed="'+(f.g===g[0])+'"><span>'+g[1]+'</span></button>';
+  }).join('')+'</div></div>';
+  var fam=grp+'<div class="fam" role="group" aria-label="Familias de sílabas">'+SYL.map(function(x,k){
+    if(x.g!==f.g)return '';
     var d=state.syl.indexOf(x.l)>-1;
     return '<button class="chip'+(d?' done':'')+(k===i?' cur':'')+'" data-act="fam" data-i="'+k+'" aria-label="Familia de la '+x.l+(d?', completa':'')+'"'+(k===i?' aria-current="true"':'')+'><span class="txt">'+x.l+'</span></button>';
   }).join('')+'</div>';
-  return fam+'<div class="card center"><p class="label">Con la <b>'+f.l.toUpperCase()+' '+f.l+'</b></p>'+
+  return fam+'<div class="card center"><p class="label">Con <b>'+(f.n||f.l.toUpperCase()+' '+f.l)+'</b></p>'+
     '<div class="syl-grid" style="--n:'+f.s.length+'">'+f.s.map(function(s,k){
       var sp=(f.s.length===5&&k>2)?3:2;
       return '<button class="syl-tile txt'+(tapped.indexOf(s)>-1?' tapped':'')+'" style="--sp:'+sp+'" data-act="syl-tap" data-s="'+s+'">'+s+'</button>';
@@ -803,14 +1077,24 @@ function vWord(){
     navHtml(i>0,i===L.length-1,has,(i+1)+' / '+L.length);
 }
 
+/* ordena por parecido con la palabra (o sílaba) dada */
+function near(t,arr,get){
+  return arr.map(function(o){var x=get(o);return {o:o,d:lev(norm(t),norm(x))-(norm(x)[0]===norm(t)[0]?2:0)};}).sort(function(a,b){return a.d-b.d;}).map(function(x){return x.o;});
+}
 function newGuess(){
   var pool=list();
   var fresh=shuffle(pool.filter(function(w){return state.words.indexOf(w.w)<0;}));
   var seen=shuffle(pool.filter(function(w){return state.words.indexOf(w.w)>-1;}));
   var qs=fresh.concat(seen).slice(0,Math.min(8,pool.length)).map(function(w){
     var others=shuffle(pool.filter(function(o){return o.w!==w.w;}));
-    var diff=others.filter(function(o){return o.w[0]!==w.w[0];});
-    var d=diff.concat(others.filter(function(o){return diff.indexOf(o)<0;})).slice(0,2);
+    var d;
+    if(state.level===1){
+      var diff=others.filter(function(o){return o.w[0]!==w.w[0];});
+      d=diff.concat(others.filter(function(o){return diff.indexOf(o)<0;})).slice(0,2);
+    }else{
+      /* desde el nivel Medio, los otros dibujos son de palabras parecidas: no vale mirar solo la primera letra */
+      d=shuffle(near(w.w,others,function(o){return o.w;}).slice(0,5)).slice(0,state.level>2?3:2);
+    }
     return {w:w,opts:shuffle([w].concat(d))};
   });
   return {qs:qs,n:0,solved:false,hadWrong:false,wrong:[],first:0,fresh:[],done:false};
@@ -821,7 +1105,7 @@ function vGuess(){
     return levelChips()+'<div class="card center"><div class="big-emoji" aria-hidden="true">🎉</div><h2 class="big-title">¡Terminaste!</h2>'+
       '<p class="prompt">Acertaste a la primera '+g.first+' de '+g.qs.length+'.</p>'+
       (g.fresh.length?'<p class="prompt">Pegatinas nuevas</p><div class="summary" aria-hidden="true">'+g.fresh.map(function(w){return w.e;}).join('')+'</div>':'')+
-      '<div class="row"><button class="btn primary" data-act="g-again">Jugar otra vez</button><button class="btn" data-act="home">Inicio</button></div></div>';
+      '<div class="row"><button class="btn primary" data-act="g-again">Jugar otra vez</button><button class="btn" data-act="home">Más juegos</button></div></div>';
   }
   var q=g.qs[g.n];
   var dots='<div class="dots" aria-hidden="true">'+g.qs.map(function(_,k){return '<i class="'+((k<g.n||(k===g.n&&g.solved))?'done':(k===g.n?'now':''))+'"></i>';}).join('')+'</div>';
@@ -831,7 +1115,7 @@ function vGuess(){
   }).join('');
   var msg=g.solved?'¡Muy bien! Dice: '+q.w.w:(g.wrong.length?'Casi. Mira otra vez e inténtalo.':'');
   return levelChips()+dots+'<div class="card center"><p class="prompt">Lee la palabra y toca su dibujo</p>'+
-    '<div class="pauta">'+wordHtml(q.w,false)+'</div><div class="opts pics">'+opts+'</div>'+
+    '<div class="pauta">'+wordHtml(q.w,false)+'</div><div class="opts pics'+(q.opts.length===4?' four':'')+'">'+opts+'</div>'+
     '<p class="msg'+(g.solved?' good':(g.wrong.length?' warn':''))+'" id="msg" aria-live="polite">'+msg+'</p>'+
     (g.solved?'<div class="row"><button class="btn" data-act="say-q">'+IC.speaker+'<span>Escuchar</span></button><button class="btn primary" data-act="q-next"><span>'+(g.n===g.qs.length-1?'Terminar':'Siguiente')+'</span>'+IC.right+'</button></div>':'')+'</div>';
 }
@@ -840,18 +1124,18 @@ function vSent(){
   var i=screen.i,s=SENT[i],has=state.sent.indexOf(s.t)>-1;
   var words=s.t.split(' ');
   var msg=screen.earned?'¡Muy bien, Rebeca! Ganaste una estrella.':(has?'Ya leíste esta frase.':'Lee la frase en voz alta.');
-  return ''+
+  return tierChips()+
     '<div class="card center">'+pic(s.e,screen.reveal||screen.earned)+
-    '<div class="sent txt" id="sent">'+words.map(function(w){return '<button class="w" data-act="say-w" data-w="'+esc(w.replace(/[.,!?¡¿]/g,''))+'">'+w+'</button>';}).join('')+'</div>'+
+    '<div class="sent txt'+(words.length>7?' long':'')+'" id="sent">'+words.map(function(w){return '<button class="w" data-act="say-w" data-w="'+esc(w.replace(/[.,!?¡¿]/g,''))+'">'+w+'</button>';}).join('')+'</div>'+
     msgHtml(msg,has)+
     '<div class="row"><button class="btn primary" data-act="say-sent">'+IC.speaker+'<span>Escuchar la frase</span></button>'+((screen.reveal||screen.earned)?'':'<button class="btn" data-act="reveal">Pista</button>')+
     readBtns(has)+'</div></div>'+
-    navHtml(i>0,i===SENT.length-1,has,(i+1)+' / '+SENT.length);
+    navHtml(i>0,i===sents().length-1,has,(i+1)+' / '+sents().length);
 }
 
 /* ---------- juegos ---------- */
 var LETTERS='aaeeiioouubcdfgjlmnprstvz';
-var SOUPCFG={1:{n:5,k:3,d:[[0,1],[1,0]]},2:{n:6,k:4,d:[[0,1],[1,0],[1,1]]},3:{n:9,k:4,d:[[0,1],[1,0],[1,1]]}};
+var SOUPCFG={1:{n:6,k:4,d:[[0,1],[1,0]]},2:{n:7,k:5,d:[[0,1],[1,0],[1,1]]},3:{n:9,k:5,d:[[0,1],[1,0],[1,1]]},4:{n:9,k:6,d:[[0,1],[1,0],[1,1],[-1,1]]}};
 function okLetters(w){return /^[a-z]+$/.test(w.w);}
 function makeSoup(){
   var cfg=SOUPCFG[state.level]||SOUPCFG[1],n=cfg.n;
@@ -866,9 +1150,9 @@ function makeSoup(){
         var w=pool[p].w,ok=false;
         for(var t=0;t<60&&!ok;t++){
           var d=cfg.d[Math.floor(Math.random()*cfg.d.length)];
-          var maxR=n-1-d[0]*(w.length-1),maxC=n-1-d[1]*(w.length-1);
+          var up=d[0]<0?w.length-1:0,maxR=n-1-Math.abs(d[0])*(w.length-1),maxC=n-1-d[1]*(w.length-1);
           if(maxR<0||maxC<0)continue;
-          var r0=Math.floor(Math.random()*(maxR+1)),c0=Math.floor(Math.random()*(maxC+1)),fits=true;
+          var r0=up+Math.floor(Math.random()*(maxR+1)),c0=Math.floor(Math.random()*(maxC+1)),fits=true;
           for(i=0;i<w.length;i++){var cell=g[r0+d[0]*i][c0+d[1]*i];if(cell!==''&&cell!==w[i]){fits=false;break;}}
           if(!fits)continue;
           for(i=0;i<w.length;i++)g[r0+d[0]*i][c0+d[1]*i]=w[i];
@@ -923,39 +1207,58 @@ function vSoup(){
 }
 
 function parts(w){return w.s.length>1?w.s:w.w.split('');}
-function loadBuild(b){
-  var w=b.qs[b.n],t=parts(w).map(function(x,i){return {id:i,t:x};}),sh=shuffle(t),tries=0;
-  while(t.length>1&&sh.map(function(x){return x.t;}).join('')===w.w&&tries++<10)sh=shuffle(t);
-  b.parts=t;b.bank=sh.map(function(x){return x.id;});b.ans=[];b.solved=false;b.wrong=false;
+/* piezas que sobran: sílabas parecidas o letras que se confunden */
+var MIX={b:'v',v:'b',g:'j',j:'g',c:'z',z:'c',s:'z',l:'r',r:'l',m:'n',n:'m',q:'c','ñ':'n',d:'b',p:'q',t:'d',f:'t',h:'j',y:'l'};
+function extras(w,ps,letters){
+  var k=letters?(state.level===1?2:3):(state.level===4?2:1),out=[];
+  if(letters){
+    shuffle(w.w.split('')).map(function(c){return MIX[c];}).concat(shuffle('hvbjgzsdptlrmn'.split(''))).forEach(function(c){
+      if(c&&out.length<k&&w.w.indexOf(c)<0&&out.indexOf(c)<0)out.push(c);
+    });
+    return out;
+  }
+  return shuffle(otherSyl(shuffle(ps)[0],ps).slice(0,6)).slice(0,k);
 }
-function newBuild(){
-  var b={qs:shuffle(list()).slice(0,6),n:0,done:false};
+/* cómo suena una sílaba: «va» y «ba» suenan igual, así que no pueden ser respuestas distintas */
+function sound(x){return norm(x.replace(/ñ/g,'9').replace(/gü/g,'gw')).replace(/qu(?=[ei])/,'k').replace(/gu(?=[ei])/,'G').replace(/g(?=[ei])/,'j').replace(/ch/,'8').replace(/c(?=[ei])/,'z').replace(/c/,'k').replace(/ll/,'y').replace(/h/,'').replace(/v/g,'b');}
+var BANK=[];WORDS.forEach(function(w){if(w.s.length>1)w.s.forEach(function(x){if(BANK.indexOf(x)<0)BANK.push(x);});});
+function otherSyl(x,not){
+  var no=(not||[]).concat(x).map(sound),seen={};
+  return near(x,shuffle(BANK).filter(function(y){var k=sound(y);if(y.length<2||no.indexOf(k)>-1||seen[k])return false;seen[k]=1;return true;}),function(y){return y;});
+}
+function loadBuild(b){
+  var w=b.qs[b.n],ps=b.letters?w.w.split(''):parts(w),t=ps.concat(extras(w,ps,b.letters||w.s.length<2)).map(function(x,i){return {id:i,t:x};});
+  b.need=ps.length;b.parts=t;b.bank=shuffle(t).map(function(x){return x.id;});b.ans=[];b.solved=false;b.wrong=false;
+}
+function newBuild(letters){
+  var pool=list().filter(function(w){return !letters||w.w.length<=9;});
+  var b={qs:shuffle(pool).slice(0,6),n:0,done:false,letters:!!letters};
   loadBuild(b);return b;
 }
 function vBuild(){
   var b=screen.b;
-  if(b.done)return levelChips(true)+'<div class="card center"><div class="big-emoji" aria-hidden="true">🧩</div><h2 class="big-title">¡Muy bien!</h2><p class="prompt">Formaste '+b.qs.length+' palabras. Ganaste una estrella.</p><div class="row"><button class="btn primary" data-act="b-again">Jugar otra vez</button><button class="btn" data-act="home">Inicio</button></div></div>';
+  if(b.done)return levelChips(true)+'<div class="card center"><div class="big-emoji" aria-hidden="true">🧩</div><h2 class="big-title">¡Muy bien!</h2><p class="prompt">Formaste '+b.qs.length+' palabras. Ganaste una estrella.</p><div class="row"><button class="btn primary" data-act="b-again">Jugar otra vez</button><button class="btn" data-act="home">Más juegos</button></div></div>';
   var w=b.qs[b.n],i;
   var dots='<div class="dots" aria-hidden="true">'+b.qs.map(function(_,k){return '<i class="'+((k<b.n||(k===b.n&&b.solved))?'done':(k===b.n?'now':''))+'"></i>';}).join('')+'</div>';
   var slots='';
-  for(i=0;i<b.parts.length;i++){
+  for(i=0;i<b.need;i++){
     var id=b.ans[i];
     slots+=id!==undefined?'<button class="piece in txt'+(b.wrong?' no':'')+(b.solved?' ok':'')+'" data-act="b-unpick" data-id="'+id+'"'+((b.solved||b.wrong)?' disabled':'')+'>'+b.parts[id].t+'</button>':'<span class="slot"></span>';
   }
   var bank=b.bank.filter(function(id){return b.ans.indexOf(id)<0;}).map(function(id){return '<button class="piece txt" data-act="b-pick" data-id="'+id+'">'+b.parts[id].t+'</button>';}).join('');
-  var msg=b.solved?'¡Muy bien! Dice: '+w.w:(b.wrong?'Casi. Prueba otra vez.':'Toca las piezas en orden para formar la palabra.');
+  var msg=b.solved?'¡Muy bien! Dice: '+w.w:(b.wrong?'Casi. Prueba otra vez.':(b.letters?'Toca las letras en orden. ¡Sobran '+(b.parts.length-b.need)+'!':'Toca las piezas en orden. ¡Alguna sobra!'));
   return levelChips(true)+dots+'<div class="card center">'+pic(w.e,true)+
-    '<div class="slots" aria-label="Palabra que formas">'+slots+'</div><div class="bank">'+bank+'</div>'+
+    '<div class="slots'+(b.letters?' small':'')+'" aria-label="Palabra que formas">'+slots+'</div><div class="bank'+(b.letters?' small':'')+'">'+(b.solved?'':bank)+'</div>'+
     '<p class="msg'+(b.solved?' good':(b.wrong?' warn':''))+'" id="msg" aria-live="polite">'+msg+'</p>'+
     '<div class="row"><button class="btn" data-act="b-say">'+IC.speaker+'<span>Escuchar</span></button>'+
     (b.solved?'<button class="btn primary" data-act="b-next"><span>'+(b.n===b.qs.length-1?'Terminar':'Siguiente')+'</span>'+IC.right+'</button>':'')+'</div></div>';
 }
 
-var PCFG={1:{k:6,cols:3},2:{k:6,cols:3},3:{k:5,cols:2}};
+var PCFG={1:{k:6,cols:3},2:{k:6,cols:3},3:{k:6,cols:2,l:4},4:{k:6,cols:2,l:4}};
 function newPairs(){
   var cfg=PCFG[state.level]||PCFG[1],cards=[];
   shuffle(list()).slice(0,cfg.k).forEach(function(w){cards.push({id:cards.length,w:w,kind:'w'});cards.push({id:cards.length,w:w,kind:'p'});});
-  return {cards:shuffle(cards),cols:cfg.cols,open:[],matched:{},moves:0,locked:false,done:false};
+  return {cards:shuffle(cards),cols:cfg.cols,l:cfg.l||6,open:[],matched:{},moves:0,locked:false,done:false};
 }
 function cardById(m,id){return m.cards.filter(function(c){return c.id===id;})[0];}
 function vPairs(){
@@ -966,20 +1269,118 @@ function vPairs(){
     return '<button class="mc'+(up?' up':'')+(ok?' ok':'')+(c.kind==='w'?' wd':' pi')+'" data-act="m-flip" data-id="'+c.id+'"'+((up||m.locked)?' disabled':'')+' aria-label="'+(up?(c.kind==='w'?c.w.w:'Dibujo'):'Carta boca abajo')+'">'+inner+'</button>';
   }).join('');
   return levelChips(true)+'<div class="card center fill"><p class="prompt">Une cada palabra con su dibujo</p>'+
-    '<div class="mem" style="--cols:'+m.cols+';--rows:'+Math.ceil(m.cards.length/m.cols)+';--lcols:'+Math.ceil(m.cards.length/2)+'">'+cards+'</div>'+
+    '<div class="mem" style="--cols:'+m.cols+';--rows:'+Math.ceil(m.cards.length/m.cols)+';--lcols:'+m.l+';--lrows:'+Math.ceil(m.cards.length/m.l)+'">'+cards+'</div>'+
     '<p class="msg'+(m.done?' good':'')+'" id="msg" aria-live="polite">'+(m.done?'¡Encontraste todas las parejas! Ganaste una estrella.':'Intentos: '+m.moves)+'</p>'+
     '<div class="row"><button class="btn'+(m.done?' primary':'')+'" data-act="m-new">Otra partida</button></div></div>';
 }
 
-var VIEWS={home:vHome,syl:vSyl,word:vWord,guess:vGuess,sent:vSent,soup:vSoup,build:vBuild,pairs:vPairs,album:vAlbum};
+/* ---------- preguntas con opciones: Completa, Verdad o mentira, El intruso, Rimas y Cuentos ---------- */
+var QUIZ={
+  flash:{p:'La palabra sale un momento. ¿Cuál era?',e:'⚡',k:8},
+  gap:{p:'¿Qué sílaba falta?',e:'🧩',k:8},
+  truth:{p:'Lee la frase. ¿Es verdad o mentira?',e:'🤔',k:8},
+  odd:{p:'Tres son del mismo grupo. Toca la que no.',e:'🕵️',k:6},
+  rhyme:{p:'¿Cuál rima con esta palabra?',e:'🎵',k:6},
+  tale:{e:'📖'}
+};
+function opts(right,wrong){return shuffle([{t:right,ok:true}].concat(wrong.map(function(x){return {t:x};})));}
+function newQuiz(kind,tale){
+  var qs;
+  if(kind==='gap')qs=shuffle(list().filter(function(w){return w.s.length>1;})).map(function(w){
+    var k=Math.floor(Math.random()*w.s.length),x=w.s[k];
+    if(x.length<2){k=k?0:1;x=w.s[k];}
+    return {w:w,k:k,o:opts(x,shuffle(otherSyl(x).slice(0,6)).slice(0,state.level===1?2:3)),say:w.w,good:'¡Muy bien! Dice: '+w.w};
+  });
+  else if(kind==='flash')qs=shuffle(list()).map(function(w){
+    return {w:w,o:opts(w.w,shuffle(near(w.w,WORDS.filter(function(x){return x.w!==w.w;}),function(x){return x.w;}).slice(0,5)).slice(0,3).map(function(x){return x.w;})),say:w.w,good:'¡Qué vista! Era '+w.w+'.'};
+  });
+  else if(kind==='truth')qs=shuffle(TRUTH[state.tier]).map(function(a){
+    return {t:a[0],o:[{t:'Verdad',ok:!!a[1]},{t:'Mentira',ok:!a[1]}],say:a[0],good:a[1]?'¡Eso es! Es verdad.':'¡Eso es! Es mentira.'};
+  });
+  else if(kind==='odd')qs=shuffle(ODD[state.tier]).map(function(a){
+    return {o:opts(a[3],a.slice(0,3)),say:a[3],good:'¡Muy bien! Los demás son '+a[4]+'.'};
+  });
+  else if(kind==='rhyme')qs=shuffle(RHYME[state.tier]).map(function(a){
+    return {t:a[0],o:opts(a[1],a.slice(2)),say:a[0]+', '+a[1],good:'¡Muy bien! '+a[0]+' rima con '+a[1]+'.'};
+  });
+  else qs=tale.q.map(function(a){return {t:a[0],o:opts(a[1],a.slice(2)),say:a[1],good:'¡Muy bien!'};});
+  return {kind:kind,tale:tale,qs:qs.slice(0,QUIZ[kind].k||9),n:0,first:0,wrong:[],solved:false,done:false};
+}
+function vQuiz(){
+  var g=screen.q,c=QUIZ[g.kind],q=g.qs[g.n],top=(g.kind==='gap'||g.kind==='flash')?levelChips(true):(g.kind==='tale'?'':tierChips());
+  if(g.done)return top+(g.kind==='tale'?
+    '<div class="card center"><div class="big-emoji" aria-hidden="true">'+g.tale.e+'</div><h2 class="big-title">¡Cuento terminado!</h2><p class="prompt">Acertaste a la primera '+g.first+' de '+g.qs.length+'.'+(g.star?' Ganaste una estrella.':'')+'</p><div class="row"><button class="btn primary" data-act="home">Más cuentos</button></div></div>':
+    endCard(c.e,'Acertaste a la primera '+g.first+' de '+g.qs.length+'. Ganaste una estrella.','qz-again'));
+  var st='';
+  if(g.kind==='gap'){
+    var a=q.w.s.slice(0,q.k).join(''),b=q.w.s.slice(q.k+1).join('');
+    st=pic(q.w.e,true)+'<div class="gapw txt" style="--wsize:'+wsize(q.w.w)+'"><span>'+a+'</span><span class="hole'+(g.solved?' ok':'')+'">'+(g.solved?q.w.s[q.k]:'')+'</span><span>'+b+'</span></div>';
+    if(g.solved)st=pic(q.w.e,true)+'<div class="pauta">'+wordHtml(q.w,false)+'</div>';
+  }else if(g.kind==='flash')st='<div class="flash">'+(g.solved||q.on?'<div class="pauta">'+wordHtml(q.w,false)+'</div>':'<button class="btn sun big" data-act="flash">'+(q.seen?'Verla otra vez':'Ver la palabra')+'</button>')+'</div>';
+  else if(g.kind==='truth')st='<p class="sent txt'+(q.t.length>34?' long':'')+' plain">'+q.t+'</p>';
+  else if(g.kind==='rhyme')st='<p class="sent txt plain target">'+q.t+'</p>';
+  else if(g.kind==='tale')st='<p class="sent txt long plain">'+q.t+'</p>';
+  var os=q.o.map(function(o,i){
+    var ok=g.solved&&o.ok,no=g.wrong.indexOf(i)>-1;
+    return '<button class="opt tx txt'+(ok?' ok':'')+(no?' no':'')+'" data-act="qz-pick" data-i="'+i+'"'+((g.solved||no||(g.kind==='flash'&&(!q.seen||q.on)))?' disabled':'')+'>'+(g.kind==='flash'&&!q.seen?'·  ·  ·':o.t)+'</button>';
+  }).join('');
+  var row=(g.kind==='gap'||g.solved?'<button class="btn" data-act="qz-say">'+IC.speaker+'<span>Escuchar</span></button>':'')+
+    (g.kind==='tale'&&!g.solved?'<button class="btn" data-act="tale-back">'+IC.left+'<span>Ver el cuento</span></button>':'')+
+    (g.solved?'<button class="btn primary" data-act="qz-next"><span>'+(g.n===g.qs.length-1?'Terminar':'Siguiente')+'</span>'+IC.right+'</button>':'');
+  return top+dotsHtml(g)+'<div class="card center">'+(c.p?'<p class="prompt">'+c.p+'</p>':'')+st+
+    '<div class="opts o'+q.o.length+(g.kind==='gap'?' syls':'')+(g.kind==='tale'?' col':'')+'">'+os+'</div>'+
+    '<p class="msg'+(g.solved?' good':(g.wrong.length?' warn':''))+'" id="msg" aria-live="polite">'+(g.solved?q.good:(g.wrong.length?'Casi. Lee otra vez e inténtalo.':''))+'</p>'+
+    '<div class="row keep">'+row+'</div></div>';
+}
+
+/* ---------- Ordena la frase ---------- */
+function loadOrder(o){
+  var ws=o.qs[o.n].t.split(' '),n=0;
+  o.parts=ws;
+  do{o.bank=shuffle(ws.map(function(_,i){return i;}));}while(n++<20&&o.bank.every(function(x,i){return x===i;}));
+  o.ans=[];o.bad=-1;o.solved=false;
+}
+function newOrder(){var o={qs:shuffle(sents()).slice(0,5),n:0,done:false};loadOrder(o);return o;}
+/* primera palabra mal puesta, o -1; en mayúsculas «El» y «el» se ven iguales */
+function orderBad(o){
+  function k(x){return state.upper?x.toLowerCase():x;}
+  for(var i=0;i<o.ans.length;i++)if(k(o.parts[o.ans[i]])!==k(o.parts[i]))return i;
+  return -1;
+}
+function vOrder(){
+  var o=screen.o;
+  if(o.done)return tierChips()+endCard('🚂','Ordenaste '+o.qs.length+' frases. Ganaste una estrella.','o-again');
+  var line=o.ans.map(function(id,i){
+    return '<button class="piece in wd txt'+(o.solved?' ok':(o.bad>-1&&i>=o.bad?' no':''))+'" data-act="o-unpick" data-id="'+id+'"'+(o.solved||o.bad>-1?' disabled':'')+'>'+o.parts[id]+'</button>';
+  }).join('');
+  var bank=o.bank.filter(function(id){return o.ans.indexOf(id)<0;}).map(function(id){return '<button class="piece wd txt" data-act="o-pick" data-id="'+id+'">'+o.parts[id]+'</button>';}).join('');
+  return tierChips()+dotsHtml(o)+'<div class="card center ord">'+pic(o.qs[o.n].e,true)+
+    '<div class="slots line" aria-label="Frase que formas">'+line+'</div><div class="bank">'+bank+'</div>'+
+    '<p class="msg'+(o.solved?' good':(o.bad>-1?' warn':''))+'" id="msg" aria-live="polite">'+(o.solved?'¡Muy bien! Ahora léela entera.':(o.bad>-1?'Casi. Mira las que están en naranja.':'Toca las palabras en orden.'))+'</p>'+
+    '<div class="row keep">'+(o.solved?'<button class="btn" data-act="o-say">'+IC.speaker+'<span>Escuchar</span></button><button class="btn primary" data-act="o-next"><span>'+(o.n===o.qs.length-1?'Terminar':'Siguiente')+'</span>'+IC.right+'</button>':'')+'</div></div>';
+}
+/* reduce la letra de lo que no cabe a lo ancho */
+function fitWide(){
+  document.querySelectorAll('.opt.tx,.gapw,.mc.wd .txt,.sent.target').forEach(function(el){
+    if(state.cursive&&!state.upper&&el.closest('.mc'))return;
+    el.style.fontSize='';
+    var box=el.closest('.mc')||el,cs=getComputedStyle(box),av=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var rg=document.createRange();el.style.whiteSpace='nowrap';rg.selectNodeContents(el);var w=rg.getBoundingClientRect().width;el.style.whiteSpace='';
+    if(w<=av)return;
+    var one=el.textContent.trim().indexOf(' ')<0,k=av/w*.97;
+    if(one)el.style.fontSize=parseFloat(getComputedStyle(el).fontSize)*k+'px';
+  });
+}
+
+var VIEWS={games:vGames,tales:vTales,tale:vTale,quiz:vQuiz,order:vOrder,write:vBuild,home:vHome,syl:vSyl,word:vWord,guess:vGuess,sent:vSent,soup:vSoup,build:vBuild,pairs:vPairs,album:vAlbum};
 function render(){
   if(!lvOpen(state.level))state.level=1;
   var vw=$('#view');vw.className='v-'+screen.name;vw.innerHTML=VIEWS[screen.name]();
-  chrome();fitLiga();
+  chrome();fitLiga();fitWide();
 }
 function go(name,props){stopSpeech();if(stopListen)stopListen();listenTok++;screen=Object.assign({name:name},props||{});render();try{window.scrollTo(0,0);}catch(e){}}
 function step(d){
-  var len=screen.name==='syl'?SYL.length:screen.name==='word'?list().length:SENT.length;
+  var len=screen.name==='syl'?SYL.length:screen.name==='word'?list().length:sents().length;
   var n=screen.i+d;
   if(n>=len){go('home');return;}
   if(n<0)return;
@@ -990,7 +1391,7 @@ function firstUndone(arr,test){for(var i=0;i<arr.length;i++){if(!test(arr[i]))re
 /* ---------- leer la frase con resaltado ---------- */
 function readSentence(){
   if(!state.sound||!canSpeak)return;
-  var s=SENT[screen.i],words=s.t.split(' '),starts=[],pos=0;
+  var s=sents()[screen.i],words=s.t.split(' '),starts=[],pos=0;
   words.forEach(function(w){starts.push(pos);pos+=w.length+1;});
   var gotB=false,timers=[];
   function hl(k){var els=document.querySelectorAll('#sent .w');for(var j=0;j<els.length;j++)els[j].classList.toggle('hl',j===k);}
@@ -1014,25 +1415,102 @@ function readSentence(){
 
 /* ---------- acciones ---------- */
 var A={
-  home:function(){go('home');},
+  home:function(){go(backTo());},
+  tier:function(b){
+    state.tier=+b.dataset.v;save();stopSpeech();
+    if(screen.name==='sent'){screen.i=firstUndone(sents(),isRead);screen.earned=false;screen.reveal=false;clearRead();}
+    else if(screen.name==='order')screen.o=newOrder();
+    else if(screen.name==='quiz')screen.q=newQuiz(screen.q.kind);
+    render();
+  },
+  'alb-lv':function(b){screen.lv=+b.dataset.v;screen.confirm=false;render();},
+  'syl-g':function(b){
+    var v=+b.dataset.v,i=0,k;
+    for(k=SYL.length-1;k>=0;k--)if(SYL[k].g===v)i=k;
+    for(k=SYL.length-1;k>=0;k--)if(SYL[k].g===v&&state.syl.indexOf(SYL[k].l)<0)i=k;
+    go('syl',{i:i,tapped:[]});
+  },
+  tale:function(b){go('tale',{t:TALES.filter(function(t){return t.id===b.dataset.id;})[0]});},
+  'clock-go':function(){stopSpeech();screen.clock='on';screen.t0=Date.now();render();},
+  'clock-stop':function(){
+    var t=screen.t,sec=(Date.now()-screen.t0)/1000,ppm=Math.round(nWords(t.t)*60/Math.max(sec,.1)),old=state.best[t.id];
+    screen.clock={ppm:ppm,fast:ppm>220,first:!old,rec:!old||ppm>old};
+    if(screen.clock.fast)oops();
+    else{
+      if(!old&&!t.q)state.games=(state.games||0)+1;
+      if(screen.clock.rec){state.best[t.id]=ppm;chime();}
+      save();
+    }
+    render();if(!screen.clock.fast&&screen.clock.rec)burst($('.tale-t'));
+  },
+  'twist-next':function(){go('tale',{t:TWIST[(TWIST.indexOf(screen.t)+1)%TWIST.length]});},
+  'tale-say':function(){say(screen.t.t,.8);},
+  'tale-q':function(){go('quiz',{q:screen.q||newQuiz('tale',screen.t)});},
+  'tale-back':function(){go('tale',{t:screen.q.tale,q:screen.q});},
+  'qz-pick':function(b){
+    var g=screen.q,q=g.qs[g.n],i=+b.dataset.i;if(g.solved||g.wrong.indexOf(i)>-1)return;
+    if(q.o[i].ok){g.solved=true;if(!g.wrong.length)g.first++;burst(b);chime();say(q.say,.75);}
+    else{g.wrong.push(i);oops();}
+    render();
+  },
+  flash:function(){
+    var g=screen.q,q=g.qs[g.n];if(q.on||g.solved)return;
+    q.on=true;render();
+    setTimeout(function(){q.on=false;q.seen=true;if(screen.q===g&&g.qs[g.n]===q)render();},{1:900,2:900,3:1100,4:1300}[state.level]);
+  },
+  'qz-say':function(){say(screen.q.qs[screen.q.n].say,.75);},
+  'qz-next':function(){
+    var g=screen.q;stopSpeech();
+    if(g.n+1<g.qs.length){g.n++;g.solved=false;g.wrong=[];render();return;}
+    g.done=true;
+    if(g.kind!=='tale')state.games=(state.games||0)+1;
+    else if(state.tales.indexOf(g.tale.id)<0){state.tales.push(g.tale.id);g.star=true;}
+    save();render();burst($('.big-emoji'));
+  },
+  'qz-again':function(){screen.q=newQuiz(screen.q.kind);render();},
+  'o-pick':function(b){
+    var o=screen.o;if(o.solved||o.bad>-1)return;
+    o.ans.push(+b.dataset.id);
+    if(o.ans.length===o.parts.length){
+      o.bad=orderBad(o);
+      if(o.bad<0){o.solved=true;chime();render();burst($('.big-emoji'));return;}
+      oops();render();
+      /* se quedan puestas las palabras que ya estaban bien */
+      setTimeout(function(){if(screen.o!==o||o.bad<0)return;o.ans=o.ans.slice(0,o.bad);o.bad=-1;render();},1600);
+      return;
+    }
+    render();
+  },
+  'o-unpick':function(b){var o=screen.o,k=o.ans.indexOf(+b.dataset.id);if(o.solved||o.bad>-1||k<0)return;o.ans.splice(k,1);render();},
+  'o-say':function(){say(screen.o.qs[screen.o.n].t,.75);},
+  'o-next':function(){
+    var o=screen.o;stopSpeech();
+    if(o.n+1<o.qs.length){o.n++;loadOrder(o);render();return;}
+    o.done=true;state.games=(state.games||0)+1;save();render();burst($('.big-emoji'));
+  },
+  'o-again':function(){screen.o=newOrder();render();},
   'case':function(b){state.upper=b.dataset.c==='u';state.cursive=b.dataset.c==='c';save();render();},
   sound:function(){state.sound=!state.sound;save();if(!state.sound)stopSpeech();chrome();},
   open:function(b){
     var k=b.dataset.k;
     if(k==='syl')go('syl',{i:firstUndone(SYL,function(f){return state.syl.indexOf(f.l)>-1;}),tapped:[]});
-    else if(k==='word')go('word',{i:0});
+    else if(k==='word')go('word',{i:firstUndone(list(),isOwn)});
     else if(k==='guess')go('guess',{g:newGuess()});
-    else if(k==='album')go('album');
+    else if(k==='album'||k==='games'||k==='tales')go(k);
+    else if(k==='write')go('write',{b:newBuild(true)});
+    else if(k==='order')go('order',{o:newOrder()});
+    else if(k==='twist')go('tale',{t:TWIST[firstUndone(TWIST,function(t){return state.best[t.id];})]});
+    else if(QUIZ[k])go('quiz',{q:newQuiz(k)});
     else if(k==='soup')go('soup',{s:makeSoup()});
     else if(k==='build')go('build',{b:newBuild()});
     else if(k==='pairs')go('pairs',{m:newPairs()});
-    else go('sent',{i:firstUndone(SENT,function(s){return state.sent.indexOf(s.t)>-1;})});
+    else go('sent',{i:firstUndone(sents(),isRead)});
   },
   'say-name':function(){say('Rebeca',.75);},
   'say-album':function(b){say(b.dataset.w);},
   reset:function(){screen.confirm=true;render();},
   'reset-no':function(){screen.confirm=false;render();},
-  'reset-yes':function(){state.syl=[];state.words=[];state.sent=[];state.games=0;state.level=1;save();screen.confirm=false;render();},
+  'reset-yes':function(){state.syl=[];state.words=[];state.sent=[];state.tales=[];state.best={};state.games=0;state.level=1;state.open=FREE;save();screen.confirm=false;render();},
   fam:function(b){go('syl',{i:+b.dataset.i,tapped:[]});},
   'syl-tap':function(b){
     var f=SYL[screen.i],s=b.dataset.s;
@@ -1056,9 +1534,10 @@ var A={
     var v=+b.dataset.v;if(!lvOpen(v))return;
     state.level=v;save();stopSpeech();screen.levelUp=0;
     if(screen.name==='soup')screen.s=makeSoup();
-    else if(screen.name==='build')screen.b=newBuild();
+    else if(screen.name==='build'||screen.name==='write')screen.b=newBuild(screen.name==='write');
+    else if(screen.name==='quiz')screen.q=newQuiz(screen.q.kind);
     else if(screen.name==='pairs')screen.m=newPairs();
-    if(screen.name==='word'){screen.i=0;screen.earned=false;screen.reveal=false;clearRead();}
+    if(screen.name==='word'){screen.i=firstUndone(list(),isOwn);screen.earned=false;screen.reveal=false;clearRead();}
     if(screen.name==='guess')screen.g=newGuess();
     render();
   },
@@ -1067,7 +1546,7 @@ var A={
   'say-word':function(){say(list()[screen.i].w,.75);},
   reveal:function(){screen.reveal=true;render();},
   listen:function(){
-    var tgt=screen.name==='word'?list()[screen.i].w:SENT[screen.i].t;
+    var tgt=screen.name==='word'?list()[screen.i].w:sents()[screen.i].t;
     var tok=++listenTok;
     stopSpeech();
     screen.listening=true;screen.miss=false;screen.heard='';render();
@@ -1089,7 +1568,7 @@ var A={
   'b-pick':function(el){
     var g=screen.b;if(g.solved||g.wrong)return;
     var id=+el.dataset.id;g.ans.push(id);say(g.parts[id].t,.7);
-    if(g.ans.length===g.parts.length){
+    if(g.ans.length===g.need){
       var w=g.qs[g.n],txt=g.ans.map(function(i){return g.parts[i].t;}).join('');
       if(txt===w.w){g.solved=true;chime();render();burst($('.big-emoji'));setTimeout(function(){if(screen.b===g)say(w.w,.75);},300);return;}
       g.wrong=true;oops();render();
@@ -1109,7 +1588,7 @@ var A={
     if(g.n+1>=g.qs.length){g.done=true;state.games=(state.games||0)+1;save();render();burst($('.big-emoji'));return;}
     g.n++;loadBuild(g);render();
   },
-  'b-again':function(){screen.b=newBuild();render();},
+  'b-again':function(){screen.b=newBuild(screen.b.letters);render();},
   'm-flip':function(el){
     var m=screen.m;if(m.locked||m.done)return;
     var id=+el.dataset.id;if(m.open.indexOf(id)>-1)return;
@@ -1131,7 +1610,7 @@ var A={
   'lv-reset':function(){screen.confirmLv=true;render();},
   'lv-reset-no':function(){screen.confirmLv=false;render();},
   'lv-reset-yes':function(){
-    state.words=[];state.level=1;save();stopSpeech();
+    state.words=[];state.level=1;state.open=FREE;save();stopSpeech();
     screen.confirmLv=false;screen.levelUp=0;screen.earned=false;screen.reveal=false;clearRead();
     if(screen.name==='word')screen.i=0;
     if(screen.name==='guess')screen.g=newGuess();
@@ -1163,7 +1642,7 @@ var A={
   'say-w':function(b){say(b.dataset.w,.75);},
   'say-sent':function(){readSentence();},
   'sent-read':function(b){
-    var s=SENT[screen.i];
+    var s=sents()[screen.i];
     if(state.sent.indexOf(s.t)<0){state.sent.push(s.t);save();screen.earned=true;burst(b);chime();}
     render();
   },
