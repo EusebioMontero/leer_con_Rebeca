@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playwrite+ES:wght@400&display=swap">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
 
@@ -23,6 +24,7 @@
   --good:#12805C; --good-bg:#DDF4EA; --warn:#B45309; --warn-bg:#FFF0D6;
   --press:rgba(27,35,80,.26); --focus:#3B3FC9;
   --font-display:"Grandstander","Trebuchet MS",system-ui,sans-serif;
+  --font-liga:"Playwrite ES","Andika",cursive;
   --font-read:"Andika","Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
@@ -52,8 +54,11 @@ button{font:inherit;color:inherit}
 .grow{flex:1}
 .ctl{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-height:48px;min-width:48px;padding:0 10px;border:3px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);cursor:pointer;font:800 .95rem var(--font-display)}
 .ctl svg{display:block}
-.case span{padding:4px 8px;border-radius:10px;color:var(--ink-soft)}
-.case span.on{background:var(--ink);color:var(--bg)}
+.case{padding:0 2px;cursor:default}
+.case button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-width:44px;height:38px;padding:0 6px;border-radius:12px;color:var(--ink-soft);cursor:pointer;text-align:center}
+.case button.lig{font:400 .85rem/1 var(--font-liga)}
+.case button.on{background:var(--ink);color:var(--bg)}
+.case button:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
 .stars{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;background:var(--sun);color:var(--on-sun);font:800 1.3rem var(--font-display)}
 .btn:focus-visible,.ctl:focus-visible,.chip:focus-visible,.opt:focus-visible,.syl:focus-visible,.tile:focus-visible,.w:focus-visible,.stk:focus-visible,.name:focus-visible,.link:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
 
@@ -386,6 +391,27 @@ body{padding-block:8px}
   #view>.fam{gap:5px}
 }
 @media (max-aspect-ratio:13/10) and (max-height:660px){.fam .chip{min-height:28px}.fam{gap:3px}#view{gap:6px}}
+
+/* ---- Minúscula ligada (cursiva escolar) ----
+   La palabra es un solo texto para que el trazo no se corte entre sílabas: el color de cada
+   sílaba es un degradado con cortes y encima van botones transparentes (ver fitLiga). */
+.cursive .txt,.cursive .label b{font-family:var(--font-liga);font-weight:400;letter-spacing:normal;overflow-wrap:normal}
+.cursive .word{display:block;position:relative;width:max-content;max-width:100%;margin-inline:auto;line-height:1.8;font-size:calc(var(--wsize,4rem)*1.25)}
+.lw{display:block;white-space:nowrap;padding:0 .3em .3em;color:var(--syl-a)}
+.lw.painted{color:transparent;-webkit-background-clip:text!important;background-clip:text!important}
+.cursive .word .syl{position:absolute;top:0;bottom:0;padding:0;background:none}
+.cursive .word button.syl:active{background:var(--focus);opacity:.15}
+.cursive .pauta{padding:0;border-bottom:0}
+.cursive .pauta::before{top:var(--mid,40%)}
+.cursive .pauta::after{content:"";position:absolute;left:0;right:0;top:var(--base,70%);border-top:4px solid var(--line);pointer-events:none}
+.cursive .syl-tile{font-size:clamp(1.8rem,min(8.5vw,6.5vh),4.2rem)}
+.cursive .sent{font-size:clamp(1.3rem,min(6vw,4vh),2.3rem);line-height:1.7}
+.cursive .piece{font-size:clamp(1.2rem,min(5.5vw,3.4vh),1.9rem)}
+.cursive .tile .sample{font-size:clamp(1rem,min(4.4vw,2.8vh),1.6rem);line-height:1.6}
+.cursive .fam .chip .txt{font-size:.8em}
+.cursive .wl li{font-size:.95rem}
+.cursive .label b{font-size:1.2rem}
+@media (max-width:380px){.top{gap:4px}.top .ctl{min-width:44px;padding:0 4px}.top .case{padding:0 2px}.case button{min-width:36px;padding:0 2px}.stars{padding:0 8px;gap:4px}}
 </style>
 </head>
 <body>
@@ -393,7 +419,7 @@ body{padding-block:8px}
   <header class="top">
     <button class="ctl" id="btnHome" data-act="home" aria-label="Volver al inicio" hidden></button>
     <span class="grow"></span>
-    <button class="ctl case" id="btnCase" data-act="case" aria-label="Cambiar entre letra minúscula y mayúscula"><span data-c="l">abc</span><span data-c="u">ABC</span></button>
+    <div class="ctl case" role="group" aria-label="Tipo de letra"><button data-act="case" data-c="l" aria-label="Minúscula de imprenta">abc</button><button data-act="case" data-c="c" class="lig" aria-label="Minúscula ligada">abc</button><button data-act="case" data-c="u" aria-label="Mayúscula">ABC</button></div>
     <button class="ctl" id="btnSound" data-act="sound" aria-label="Sonido" aria-pressed="true"></button>
     <span class="stars" role="status" aria-label="Estrellas ganadas"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor"/></svg><b id="starN">0</b></span>
   </header>
@@ -404,7 +430,7 @@ body{padding-block:8px}
 (function(){
 'use strict';
 var KEY='leo-con-rebeca-v1';
-var VERSION='1.1';
+var VERSION='1.3';
 
 /* ---------- contenido ---------- */
 var SYL=[
@@ -442,7 +468,7 @@ var SENT=[
 var LEVELS=[[1,'Fácil'],[2,'Medio'],[3,'Difícil']];
 
 /* ---------- estado ---------- */
-var state={syl:[],words:[],sent:[],games:0,upper:false,sound:true,level:1};
+var state={syl:[],words:[],sent:[],games:0,upper:false,cursive:false,sound:true,level:1};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);Object.keys(state).forEach(function(k){if(p&&p[k]!==undefined)state[k]=p[k];});}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 var screen={name:'home'};
@@ -492,6 +518,8 @@ if(canSpeak){try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e)
 function stopSpeech(){try{if(canSpeak)speechSynthesis.cancel();}catch(e){}cur=null;}
 function say(text,rate){
   if(!state.sound||!canSpeak)return null;
+  /* si la app habla mientras escucha, se oiría a sí misma: deja de escuchar */
+  if(stopListen){stopListen();listenTok++;screen.listening=false;render();}
   try{
     speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(text);
@@ -546,31 +574,76 @@ function lev(a,b){
   return m[a.length][b.length];
 }
 function sameWord(a,b){return a===b||(a.length>=6&&b.length>=6&&lev(a,b)<=1);}
-function heardOk(target,alts){
-  var tw=norm(target).split(' ');
-  return alts.some(function(t){
-    var hw=norm(t).split(' ').filter(Boolean);
-    var hit=tw.filter(function(w){return hw.some(function(h){return sameWord(w,h);});}).length;
-    return hit>=Math.ceil(tw.length*0.75);
-  });
+function hits(target,text){
+  var hw=norm(text).split(' ').filter(Boolean);
+  return norm(target).split(' ').filter(function(w){return hw.some(function(h){return sameWord(w,h);});}).length;
 }
+/* Los niños leen despacio: se juntan los trozos que va oyendo y, si el navegador corta en una pausa,
+   se vuelve a escuchar. Termina tras un silencio largo (quiet), no en la primera pausa. */
+var stopListen=null;
 function listenFor(target,cb){
-  var r,done=false;
-  try{r=new SR();}catch(e){micBlocked=true;cb({error:'init'});return;}
-  r.lang='es-ES';r.interimResults=false;r.maxAlternatives=5;r.continuous=false;
-  function fin(res){if(done)return;done=true;try{r.abort();}catch(e){}cb(res);}
-  r.onresult=function(e){var alts=[],res=e.results[0];for(var i=0;i<res.length;i++)alts.push(res[i].transcript);fin({ok:heardOk(target,alts),heard:alts[0]});};
-  r.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture')micBlocked=true;fin({error:e.error});};
-  r.onend=function(){fin({error:'no-speech'});};
-  setTimeout(function(){fin({error:'no-speech'});},9000);
-  try{r.start();}catch(e){micBlocked=true;fin({error:'start'});}
+  var n=norm(target).split(' ').length,many=n>1;
+  var T=many?{first:12000,quiet:5000,max:60000}:{first:10000,quiet:3000,max:20000};
+  var r=null,done=false,past=[],now=[],last='',quietT=null,againT=null,quick=0,runs=0;
+  function text(){
+    var out=[];
+    past.concat(now).forEach(function(s){
+      /* en Android cada trozo puede repetir el anterior completo */
+      var p=out[out.length-1];
+      if(p!==undefined&&(norm(s)+' ').indexOf(norm(p)+' ')===0)out.pop();
+      out.push(s);
+    });
+    return out.join(' ').trim();
+  }
+  function close(){done=true;clearTimeout(quietT);clearTimeout(againT);clearTimeout(maxT);stopListen=null;try{r.abort();}catch(e){}}
+  function fin(err){
+    if(done)return;
+    var t=text();close();
+    cb(t?{ok:hits(target,t)>=Math.ceil(n*0.75),heard:t}:{error:err||'no-speech'});
+  }
+  function wait(ms){clearTimeout(quietT);quietT=setTimeout(fin,ms);}
+  function run(){
+    if(done)return;
+    var t0=Date.now(),me;
+    try{me=r=new SR();}catch(e){micBlocked=true;fin('init');return;}
+    runs++;
+    me.lang='es-ES';me.interimResults=true;me.maxAlternatives=5;me.continuous=many;
+    me.onresult=function(e){
+      if(done||me!==r)return;
+      now=[];
+      for(var i=0;i<e.results.length;i++){
+        var res=e.results[i],best='',bh=-1;
+        for(var j=0;j<res.length;j++){var h=hits(target,res[j].transcript);if(h>bh){bh=h;best=res[j].transcript;}}
+        if(best.trim())now.push(best.trim());
+      }
+      var t=text();
+      if(t&&t!==last){last=t;wait(hits(target,t)===n?1200:T.quiet);}
+    };
+    me.onerror=function(e){
+      if(done||me!==r||e.error==='no-speech')return;
+      if(runs===1&&(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'))micBlocked=true;
+      fin(e.error);
+    };
+    me.onend=function(){
+      if(done||me!==r)return;
+      past=past.concat(now);now=[];
+      quick=Date.now()-t0<400?quick+1:0;
+      if(quick>=3){fin();return;}
+      againT=setTimeout(run,120);
+    };
+    try{me.start();}catch(e){if(runs===1)micBlocked=true;fin('start');}
+  }
+  var maxT=setTimeout(fin,T.max);
+  stopListen=close;
+  wait(T.first);
+  run();
 }
 function grant(){
   if(screen.name==='word'){if(award(list()[screen.i].w)){screen.earned=true;chime();return true;}}
   else if(screen.name==='sent'){var s=SENT[screen.i];if(state.sent.indexOf(s.t)<0){state.sent.push(s.t);save();screen.earned=true;chime();return true;}}
   return false;
 }
-function clearRead(){listenTok++;screen.listening=false;screen.miss=false;screen.heard='';screen.tries=0;}
+function clearRead(){if(stopListen)stopListen();listenTok++;screen.listening=false;screen.miss=false;screen.heard='';screen.tries=0;}
 function holdBtn(){
   return '<button class="btn hold" data-hold="1" aria-label="Un adulto confirma que lo ha leído. Mantén pulsado"><span>Lo confirma un adulto<small>Mantén pulsado</small></span><i class="bar"></i></button>';
 }
@@ -599,10 +672,9 @@ function chrome(){
   $('#starN').textContent=totalStars();
   $('#btnHome').hidden=(screen.name==='home');
   $('#btnHome').innerHTML=IC.home;
-  var app=$('.app');app.classList.toggle('upper',state.upper);
-  $('#btnCase [data-c="l"]').classList.toggle('on',!state.upper);
-  $('#btnCase [data-c="u"]').classList.toggle('on',state.upper);
-  $('#btnCase').setAttribute('aria-pressed',String(state.upper));
+  var app=$('.app');app.classList.toggle('upper',state.upper);app.classList.toggle('cursive',state.cursive&&!state.upper);
+  var kind=state.upper?'u':(state.cursive?'c':'l');
+  document.querySelectorAll('.case button').forEach(function(b){var on=b.dataset.c===kind;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   var sb=$('#btnSound');sb.innerHTML=state.sound?IC.speaker:IC.mute;sb.setAttribute('aria-pressed',String(state.sound));
   sb.setAttribute('aria-label',state.sound?'Sonido activado':'Sonido desactivado');
 }
@@ -632,6 +704,47 @@ function noteHtml(){return canSpeak?'':'<p class="note">Este navegador no puede 
 function pic(e,show){
   return show?'<div class="big-emoji" aria-hidden="true">'+e+'</div>':'<div class="big-emoji ph" aria-hidden="true"><span>?</span></div>';
 }
+function wordHtml(w,tap){
+  var liga=state.cursive&&!state.upper;
+  return '<div class="word txt" style="--wsize:'+wsize(w.w)+'">'+(liga?'<span class="lw" data-syl="'+w.s.join('-')+'">'+w.w+'</span>':'')+
+    w.s.map(function(s){
+      var t=liga?'':s;
+      return tap?'<button class="syl" data-act="say-syl" data-s="'+esc(s)+'"'+(liga?' aria-label="'+esc(s)+'"':'')+'>'+t+'</button>':(liga?'':'<span class="syl">'+t+'</span>');
+    }).join('')+'</div>';
+}
+/* letra ligada: ajusta el tamaño, colorea las sílabas y coloca la pauta y los botones */
+function fitLiga(){
+  if(!state.cursive||state.upper)return;
+  document.querySelectorAll('.mc.wd .txt,.stk .l,.piece.txt,.tile .sample,.sent .w').forEach(function(el){
+    var box=el.closest('.mc,.stk,.tile')||el.closest('.card');if(!box)return;
+    el.style.fontSize='';el.style.whiteSpace='nowrap';el.style.display=el.classList.contains('txt')&&el.tagName==='SPAN'?'inline-block':'';
+    el.style.maxWidth='none';
+    var cs=getComputedStyle(box),av=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),w=el.offsetWidth;
+    if(w>av)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*av/w*.97)+'px';
+  });
+  var lw=$('.lw');if(!lw)return;
+  var word=lw.parentNode,pauta=word.parentNode;
+  word.style.fontSize='';word.style.maxWidth='none';
+  var W=lw.offsetWidth,room=pauta.clientWidth;
+  if(W>room)word.style.fontSize=(parseFloat(getComputedStyle(word).fontSize)*room/W*.98)+'px';
+  var box=lw.getBoundingClientRect(),node=lw.firstChild,pos=0,stops=[],low=[],em=parseFloat(getComputedStyle(lw).fontSize),btns=word.querySelectorAll('.syl'),rg=document.createRange();
+  var syls=lw.dataset.syl.split('-');
+  syls.forEach(function(s,k){
+    rg.setStart(node,pos);rg.setEnd(node,pos+s.length);pos+=s.length;
+    var q=rg.getBoundingClientRect(),l=q.left-box.left,r=q.right-box.left,c=k%2?'var(--syl-b)':'var(--syl-a)';
+    stops.push(c+' '+(k?l:0)+'px',c+' '+(k===syls.length-1?box.width:r)+'px');
+    /* el rabo de la j y la g cuelga hacia la izquierda: bajo la línea, su color empieza antes */
+    if(k&&/^[gj]/.test(s))low[low.length-1]=low[low.length-1].replace(/ \S+$/,' '+(l-.4*em)+'px');
+    low.push(c+' '+(k?(/^[gj]/.test(s)?l-.4*em:l):0)+'px',c+' '+(k===syls.length-1?box.width:r)+'px');
+    if(btns[k]){btns[k].style.left=l+'px';btns[k].style.width=(r-l)+'px';}
+  });
+  var m=document.createElement('span');m.style.cssText='display:inline-block;width:1ex;height:0';lw.appendChild(m);
+  var mr=m.getBoundingClientRect(),base=mr.bottom-pauta.getBoundingClientRect().top,ex=mr.width,cut=mr.bottom-box.top;m.remove();
+  lw.style.background='linear-gradient(90deg,'+stops.join(',')+') 0 0/100% '+cut+'px no-repeat,linear-gradient(90deg,'+low.join(',')+') 0 '+cut+'px/100% 100% no-repeat';lw.classList.add('painted');
+  pauta.style.setProperty('--base',base+'px');pauta.style.setProperty('--mid',(base-ex)+'px');
+}
+var fitT;window.addEventListener('resize',function(){clearTimeout(fitT);fitT=setTimeout(fitLiga,60);});
+try{document.fonts.load('400 40px "Playwrite ES"').then(fitLiga,function(){});document.fonts.addEventListener('loadingdone',fitLiga);}catch(e){}
 function tileHtml(t){return '<button class="tile '+t[1]+'" data-act="open" data-k="'+t[0]+'"><span class="sample txt">'+t[2]+'</span><span><span class="t-title" style="display:block">'+t[3]+'</span><span class="t-sub">'+t[4]+'</span></span></button>';}
 function vHome(){
   var tiles=[
@@ -683,7 +796,7 @@ function vWord(){
   var msg=screen.earned?'¡Pegatina nueva! Ya está en tu álbum.':(has?'Ya tienes esta pegatina.':'Lee la palabra en voz alta.');
   return levelChips()+
     '<div class="card center">'+pic(w.e,screen.reveal||screen.earned)+
-    '<div class="pauta"><div class="word txt" style="--wsize:'+wsize(w.w)+'">'+w.s.map(function(s){return '<button class="syl" data-act="say-syl" data-s="'+esc(s)+'">'+s+'</button>';}).join('')+'</div></div>'+
+    '<div class="pauta">'+wordHtml(w,true)+'</div>'+
     msgHtml(msg,has)+
     '<div class="row"><button class="btn primary" data-act="say-word">'+IC.speaker+'<span>Escuchar</span></button>'+((screen.reveal||screen.earned)?'':'<button class="btn" data-act="reveal">Pista</button>')+
     readBtns(has)+'</div></div>'+
@@ -718,7 +831,7 @@ function vGuess(){
   }).join('');
   var msg=g.solved?'¡Muy bien! Dice: '+q.w.w:(g.wrong.length?'Casi. Mira otra vez e inténtalo.':'');
   return levelChips()+dots+'<div class="card center"><p class="prompt">Lee la palabra y toca su dibujo</p>'+
-    '<div class="pauta"><div class="word txt" style="--wsize:'+wsize(q.w.w)+'">'+q.w.s.map(function(s){return '<span class="syl">'+s+'</span>';}).join('')+'</div></div><div class="opts pics">'+opts+'</div>'+
+    '<div class="pauta">'+wordHtml(q.w,false)+'</div><div class="opts pics">'+opts+'</div>'+
     '<p class="msg'+(g.solved?' good':(g.wrong.length?' warn':''))+'" id="msg" aria-live="polite">'+msg+'</p>'+
     (g.solved?'<div class="row"><button class="btn" data-act="say-q">'+IC.speaker+'<span>Escuchar</span></button><button class="btn primary" data-act="q-next"><span>'+(g.n===g.qs.length-1?'Terminar':'Siguiente')+'</span>'+IC.right+'</button></div>':'')+'</div>';
 }
@@ -862,9 +975,9 @@ var VIEWS={home:vHome,syl:vSyl,word:vWord,guess:vGuess,sent:vSent,soup:vSoup,bui
 function render(){
   if(!lvOpen(state.level))state.level=1;
   var vw=$('#view');vw.className='v-'+screen.name;vw.innerHTML=VIEWS[screen.name]();
-  chrome();
+  chrome();fitLiga();
 }
-function go(name,props){stopSpeech();listenTok++;screen=Object.assign({name:name},props||{});render();try{window.scrollTo(0,0);}catch(e){}}
+function go(name,props){stopSpeech();if(stopListen)stopListen();listenTok++;screen=Object.assign({name:name},props||{});render();try{window.scrollTo(0,0);}catch(e){}}
 function step(d){
   var len=screen.name==='syl'?SYL.length:screen.name==='word'?list().length:SENT.length;
   var n=screen.i+d;
@@ -902,7 +1015,7 @@ function readSentence(){
 /* ---------- acciones ---------- */
 var A={
   home:function(){go('home');},
-  'case':function(){state.upper=!state.upper;save();chrome();},
+  'case':function(b){state.upper=b.dataset.c==='u';state.cursive=b.dataset.c==='c';save();render();},
   sound:function(){state.sound=!state.sound;save();if(!state.sound)stopSpeech();chrome();},
   open:function(b){
     var k=b.dataset.k;
